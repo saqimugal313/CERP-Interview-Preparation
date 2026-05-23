@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CERP Interview Preparation 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0d0f14;
+    --surface: #161921;
+    --surface2: #1e2230;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.14);
+    --accent: #4ade80;
+    --accent2: #22d3ee;
+    --accent3: #f59e0b;
+    --text: #e8eaf0;
+    --muted: #8892a4;
+    --dim: #4a5568;
+    --pill-intro: rgba(74,222,128,0.12);   --pill-intro-t: #4ade80;
+    --pill-project: rgba(34,211,238,0.12); --pill-project-t: #22d3ee;
+    --pill-field: rgba(245,158,11,0.12);   --pill-field-t: #f59e0b;
+    --pill-skills: rgba(167,139,250,0.12); --pill-skills-t: #a78bfa;
+    --pill-scenario: rgba(251,113,133,0.12); --pill-scenario-t: #fb7185;
+    --r: 10px; --r-lg: 14px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Sora', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; }
+
+  /* NAV TABS (top-level sections) */
+  .nav-section { max-width: 860px; margin: 0 auto; padding: 1.25rem 1.5rem 0; display: flex; gap: 8px; border-bottom: 1px solid var(--border); }
+  .nav-btn { padding: 10px 22px; font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 500; border: none; background: transparent; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.2s; }
+  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .nav-btn:hover:not(.active) { color: var(--text); }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* HEADER */
+  .header { background: linear-gradient(135deg,#0d0f14 0%,#111827 50%,#0d0f14 100%); border-bottom: 1px solid var(--border); padding: 2.5rem 1.5rem 2rem; position: relative; overflow: hidden; }
+  .header::before { content:''; position:absolute; top:-60px; right:-60px; width:280px; height:280px; background:radial-gradient(circle,rgba(74,222,128,0.08) 0%,transparent 70%); pointer-events:none; }
+  .header::after  { content:''; position:absolute; bottom:-40px; left:30%; width:200px; height:200px; background:radial-gradient(circle,rgba(34,211,238,0.06) 0%,transparent 70%); pointer-events:none; }
+  .header-inner { max-width:860px; margin:0 auto; position:relative; z-index:1; }
+  .badge { display:inline-flex; align-items:center; gap:6px; font-family:'Space Mono',monospace; font-size:11px; color:var(--accent); background:rgba(74,222,128,0.1); border:1px solid rgba(74,222,128,0.2); padding:4px 12px; border-radius:20px; letter-spacing:0.05em; margin-bottom:1rem; }
+  .badge::before { content:'●'; font-size:8px; }
+  h1 { font-size:clamp(1.6rem,4vw,2.4rem); font-weight:600; color:#fff; line-height:1.2; margin-bottom:0.5rem; }
+  h1 span { color:var(--accent); }
+  .subtitle { font-size:14px; color:var(--muted); margin-bottom:1.5rem; }
+  .meta-row { display:flex; flex-wrap:wrap; gap:10px; }
+  .meta-chip { font-family:'Space Mono',monospace; font-size:11px; color:var(--muted); background:var(--surface); border:1px solid var(--border); padding:5px 12px; border-radius:6px; }
+
+  /* MAIN */
+  .main { max-width:860px; margin:0 auto; padding:1.5rem; }
+
+  /* STATS */
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:1.5rem; }
+  .stat { background:var(--surface); border:1px solid var(--border); border-radius:var(--r); padding:14px 16px; }
+  .stat-label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; font-family:'Space Mono',monospace; margin-bottom:6px; }
+  .stat-val { font-size:26px; font-weight:600; color:var(--accent); }
+  #st-pct { color:var(--accent2); }
+
+  /* TABS */
+  .tabs { display:flex; gap:8px; margin-bottom:1.25rem; }
+  .tab { flex:1; padding:11px 16px; border-radius:var(--r); border:1px solid var(--border); background:var(--surface); cursor:pointer; font-size:14px; font-weight:500; color:var(--muted); transition:all 0.2s; font-family:'Sora',sans-serif; text-align:center; }
+  .tab:hover:not(.active) { border-color:var(--border2); color:var(--text); }
+  .tab.active { background:rgba(74,222,128,0.1); border-color:rgba(74,222,128,0.3); color:var(--accent); }
+
+  /* FILTER ROW */
+  .filter-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:1.25rem; }
+  .search-wrap { flex:1; min-width:180px; }
+  .search-wrap input { width:100%; padding:9px 14px; border-radius:var(--r); border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:14px; font-family:'Sora',sans-serif; outline:none; transition:border-color 0.2s; }
+  .search-wrap input:focus { border-color:var(--border2); }
+  .search-wrap input::placeholder { color:var(--dim); }
+  .filter-btn { padding:7px 14px; border-radius:20px; border:1px solid var(--border); background:transparent; color:var(--muted); font-size:12px; font-family:'Sora',sans-serif; cursor:pointer; transition:all 0.15s; white-space:nowrap; }
+  .filter-btn:hover { border-color:var(--border2); color:var(--text); }
+  .filter-btn.active { background:var(--surface2); border-color:var(--border2); color:var(--text); }
+
+  /* Q CARDS */
+  .q-list { display:flex; flex-direction:column; gap:8px; }
+  .q-card { border:1px solid var(--border); border-radius:var(--r-lg); background:var(--surface); overflow:hidden; transition:border-color 0.2s; }
+  .q-card:hover { border-color:var(--border2); }
+  .q-card.open { border-color:rgba(74,222,128,0.25); }
+  .q-head { display:flex; align-items:flex-start; gap:12px; padding:14px 16px; cursor:pointer; user-select:none; }
+  .q-num { font-family:'Space Mono',monospace; font-size:11px; color:var(--dim); min-width:28px; padding-top:3px; }
+  .q-text { font-size:14px; font-weight:500; color:var(--text); flex:1; line-height:1.5; }
+  .q-pill { font-size:10px; font-weight:500; padding:3px 10px; border-radius:10px; white-space:nowrap; letter-spacing:0.03em; }
+  .pill-intro   { background:var(--pill-intro);   color:var(--pill-intro-t); }
+  .pill-project { background:var(--pill-project); color:var(--pill-project-t); }
+  .pill-field   { background:var(--pill-field);   color:var(--pill-field-t); }
+  .pill-skills  { background:var(--pill-skills);  color:var(--pill-skills-t); }
+  .pill-scenario{ background:var(--pill-scenario);color:var(--pill-scenario-t); }
+  .q-chevron { width:20px; height:20px; display:flex; align-items:center; justify-content:center; color:var(--dim); transition:transform 0.25s; flex-shrink:0; margin-top:1px; }
+  .q-chevron svg { width:14px; height:14px; }
+  .q-card.open .q-chevron { transform:rotate(180deg); color:var(--accent); }
+  .q-ans { max-height:0; overflow:hidden; transition:max-height 0.35s ease; }
+  .q-ans-inner { padding:0 16px 16px 56px; border-top:1px solid var(--border); }
+  .ans-label { font-family:'Space Mono',monospace; font-size:10px; color:var(--accent); letter-spacing:0.08em; text-transform:uppercase; padding-top:14px; margin-bottom:8px; }
+  .ans-text { font-size:14px; color:var(--muted); line-height:1.75; }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap { height:3px; background:var(--border); border-radius:2px; margin-bottom:1.5rem; overflow:hidden; }
+  .progress-bar-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:2px; transition:width 0.3s ease; width:0%; }
+
+  /* NO RESULTS */
+  .no-results { text-align:center; padding:3rem 1rem; color:var(--dim); font-size:14px; }
+
+  /* ══════════════════════════════
+     MCQ SECTION STYLES
+  ══════════════════════════════ */
+  .mcq-header { margin-bottom:1.5rem; }
+  .mcq-header h2 { font-size:18px; font-weight:600; color:#fff; margin-bottom:4px; }
+  .mcq-header p  { font-size:13px; color:var(--muted); }
+
+  .mcq-controls { display:flex; gap:8px; margin-bottom:1.5rem; align-items:center; flex-wrap:wrap; }
+  .mcq-role-btn { padding:10px 20px; border-radius:var(--r); border:1px solid var(--border); background:var(--surface); cursor:pointer; font-size:14px; font-weight:500; color:var(--muted); transition:all 0.2s; font-family:'Sora',sans-serif; }
+  .mcq-role-btn:hover:not(.active) { border-color:var(--border2); color:var(--text); }
+  .mcq-role-btn.active { background:rgba(245,158,11,0.12); border-color:rgba(245,158,11,0.35); color:var(--accent3); }
+
+  .mcq-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:1.5rem; }
+  .mcq-stat { background:var(--surface); border:1px solid var(--border); border-radius:var(--r); padding:12px 14px; }
+  .mcq-stat-label { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; font-family:'Space Mono',monospace; margin-bottom:5px; }
+  .mcq-stat-val { font-size:22px; font-weight:600; }
+  .mcq-stat-val.correct { color:#4ade80; }
+  .mcq-stat-val.wrong   { color:#fb7185; }
+  .mcq-stat-val.remain  { color:var(--accent2); }
+  .mcq-stat-val.score   { color:var(--accent3); }
+
+  .mcq-prog-wrap { height:4px; background:var(--border); border-radius:2px; margin-bottom:1.75rem; overflow:hidden; }
+  .mcq-prog-fill { height:100%; background:linear-gradient(90deg,var(--accent3),var(--accent)); border-radius:2px; transition:width 0.4s ease; width:0%; }
+
+  .mcq-list { display:flex; flex-direction:column; gap:14px; }
+
+  .mcq-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg); padding:18px 20px; }
+  .mcq-card.answered { border-color:var(--border2); }
+  .mcq-q-row { display:flex; gap:12px; margin-bottom:14px; }
+  .mcq-q-num { font-family:'Space Mono',monospace; font-size:11px; color:var(--accent3); min-width:28px; padding-top:2px; }
+  .mcq-q-text { font-size:14px; font-weight:500; color:var(--text); line-height:1.5; flex:1; }
+
+  .mcq-options { display:flex; flex-direction:column; gap:8px; }
+  .mcq-opt { display:flex; align-items:flex-start; gap:10px; padding:10px 14px; border-radius:var(--r); border:1px solid var(--border); background:var(--surface2); cursor:pointer; transition:all 0.18s; font-size:14px; color:var(--muted); line-height:1.5; }
+  .mcq-opt:hover:not(.locked) { border-color:rgba(245,158,11,0.4); color:var(--text); background:rgba(245,158,11,0.05); }
+  .mcq-opt .opt-letter { font-family:'Space Mono',monospace; font-size:11px; font-weight:700; min-width:18px; padding-top:1px; color:var(--dim); }
+
+  /* correct / wrong states */
+  .mcq-opt.correct {
+    background: rgba(74,222,128,0.1);
+    border-color: rgba(74,222,128,0.45);
+    color: #4ade80;
+  }
+  .mcq-opt.correct .opt-letter { color:#4ade80; }
+  .mcq-opt.wrong {
+    background: rgba(251,113,133,0.1);
+    border-color: rgba(251,113,133,0.45);
+    color: #fb7185;
+  }
+  .mcq-opt.wrong .opt-letter { color:#fb7185; }
+  .mcq-opt.locked { cursor:default; }
+
+  .mcq-result-tag { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:600; margin-top:10px; padding:4px 10px; border-radius:8px; }
+  .mcq-result-tag.ok  { background:rgba(74,222,128,0.12); color:#4ade80; }
+  .mcq-result-tag.bad { background:rgba(251,113,133,0.12); color:#fb7185; }
+
+  .mcq-reset-btn { margin-top:2rem; padding:11px 28px; border-radius:var(--r); border:1px solid rgba(245,158,11,0.3); background:rgba(245,158,11,0.08); color:var(--accent3); font-size:14px; font-weight:500; font-family:'Sora',sans-serif; cursor:pointer; transition:all 0.2s; }
+  .mcq-reset-btn:hover { background:rgba(245,158,11,0.14); border-color:rgba(245,158,11,0.5); }
+
+  /* FOOTER */
+  .footer { max-width:860px; margin:2rem auto 0; padding:1.5rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  .footer-left  { font-size:12px; color:var(--dim); font-family:'Space Mono',monospace; }
+  .footer-right { font-size:12px; color:var(--dim); }
+
+  @media(max-width:540px){
+    .stats,.mcq-stats{grid-template-columns:1fr 1fr;}
+    .stats .stat:last-child,.mcq-stats .mcq-stat:last-child{grid-column:span 2;}
+    .tabs{flex-direction:column;}
+    .q-ans-inner{padding-left:16px;}
+    .mcq-controls{flex-direction:column;align-items:stretch;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="badge">CERP · LWMC · Lahore 2026</div>
+    <h1>Interview <span>Preparation</span> Guide</h1>
+    <p class="subtitle">100 Q&amp;A answers + 100 MCQ practice questions · Enumerator &amp; Field Supervisor roles</p>
+    <div class="meta-row">
+      <div class="meta-chip">Deadline: 22 May 2026</div>
+      <div class="meta-chip">Start: 8 June 2026</div>
+      <div class="meta-chip">Waste Management Project</div>
+      <div class="meta-chip">Lahore, Pakistan</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP NAV -->
+<div class="nav-section">
+  <button class="nav-btn active" onclick="showSection('qa')">&#128172; Q&amp;A Answers</button>
+  <button class="nav-btn"        onclick="showSection('mcq')">&#9989; MCQ Practice Quiz</button>
+</div>
+
+<!-- ══════════════ Q&A SECTION ══════════════ -->
+<div id="sec-qa" class="section active">
+  <div class="main">
+    <div class="stats">
+      <div class="stat"><div class="stat-label">Total Questions</div><div class="stat-val" id="st-total">50</div></div>
+      <div class="stat"><div class="stat-label">Reviewed</div><div class="stat-val" id="st-ans">0</div></div>
+      <div class="stat"><div class="stat-label">Progress</div><div class="stat-val" id="st-pct">0%</div></div>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-bar"></div></div>
+    <div class="tabs">
+      <button class="tab active" onclick="switchRole('enum')">&#128101; Enumerator &nbsp;(50 Q)</button>
+      <button class="tab"        onclick="switchRole('sup')">&#128203; Field Supervisor &nbsp;(50 Q)</button>
+    </div>
+    <div class="filter-row">
+      <div class="search-wrap"><input type="text" id="search-box" placeholder="Search any question or keyword..." oninput="applyFilter()" /></div>
+      <button class="filter-btn active" onclick="setCat('all',this)">All</button>
+      <button class="filter-btn" onclick="setCat('intro',this)">Intro</button>
+      <button class="filter-btn" onclick="setCat('project',this)">Project</button>
+      <button class="filter-btn" onclick="setCat('field',this)">Fieldwork</button>
+      <button class="filter-btn" onclick="setCat('skills',this)">Skills</button>
+      <button class="filter-btn" onclick="setCat('scenario',this)">Scenarios</button>
+    </div>
+    <div class="q-list" id="q-list"></div>
+  </div>
+</div>
+
+<!-- ══════════════ MCQ SECTION ══════════════ -->
+<div id="sec-mcq" class="section">
+  <div class="main">
+    <div class="mcq-header">
+      <h2>MCQ Practice Quiz</h2>
+      <p>Select the best answer. Green = correct, Red = wrong. Track your score below.</p>
+    </div>
+    <div class="mcq-controls">
+      <button class="mcq-role-btn active" onclick="switchMcqRole('enum',this)">&#128101; Enumerator (50 MCQ)</button>
+      <button class="mcq-role-btn"        onclick="switchMcqRole('sup',this)">&#128203; Field Supervisor (50 MCQ)</button>
+      <button class="mcq-reset-btn" onclick="resetMcq()">&#8635; Reset Quiz</button>
+    </div>
+    <div class="mcq-stats">
+      <div class="mcq-stat"><div class="mcq-stat-label">Total</div><div class="mcq-stat-val score" id="mst-total">50</div></div>
+      <div class="mcq-stat"><div class="mcq-stat-label">Correct</div><div class="mcq-stat-val correct" id="mst-correct">0</div></div>
+      <div class="mcq-stat"><div class="mcq-stat-label">Wrong</div><div class="mcq-stat-val wrong" id="mst-wrong">0</div></div>
+      <div class="mcq-stat"><div class="mcq-stat-label">Score</div><div class="mcq-stat-val remain" id="mst-score">0%</div></div>
+    </div>
+    <div class="mcq-prog-wrap"><div class="mcq-prog-fill" id="mcq-prog"></div></div>
+    <div class="mcq-list" id="mcq-list"></div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-left">CERP Interview Prep · 2026</div>
+  <div class="footer-right">Good luck, Azhar!</div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   Q&A DATA
+═══════════════════════════════════════════ */
+const catLabels = {intro:'Introduction',project:'Project Knowledge',field:'Fieldwork',skills:'Skills',scenario:'Scenario'};
+
+const enumQs = [
+  {cat:'intro',    q:'Tell us about yourself.',a:'My name is Azhar Khan. I have experience in field data collection and survey activities. My IT and Data Science background helps me manage and record data professionally. I am reliable, organized, and eager to contribute to this research project.'},
+  {cat:'project',  q:'What is CERP and what does it do?',a:'CERP stands for Centre for Economic Research in Pakistan. It is a research organization that conducts surveys, data analysis, and policy research. It uses evidence to help improve government services and public decision-making in Pakistan.'},
+  {cat:'project',  q:'What is this project about?',a:'This project studies waste collection and recycling systems in Lahore. It is done in collaboration with the Lahore Waste Management Company (LWMC). The goal is to understand how garbage collection can improve and how government and private waste systems can coordinate better.'},
+  {cat:'project',  q:'What is LWMC?',a:'LWMC stands for Lahore Waste Management Company. It is the government organization responsible for managing solid waste, garbage collection, and cleanliness in Lahore. This project is a research partnership with LWMC to improve waste systems.'},
+  {cat:'intro',    q:'Why do you want to work as an Enumerator?',a:'I enjoy fieldwork and direct interaction with communities. This role gives me the opportunity to contribute to meaningful public research while developing my professional skills in data collection and field operations.'},
+  {cat:'field',    q:'What is the main job of an Enumerator?',a:'An Enumerator visits households, communities, and waste workers to collect accurate data through surveys and interviews. The main task is to record correct information using survey forms or mobile applications and submit it on time.'},
+  {cat:'field',    q:'How will you introduce yourself to a respondent?',a:'I will greet them respectfully, state my name, explain that I am from a CERP research team working with LWMC, and clearly describe the purpose of the survey. I will assure them their information is confidential and used only for research.'},
+  {cat:'scenario', q:'What will you do if a respondent refuses to participate?',a:'I will remain calm and respectful. I will explain the purpose of the survey politely once more. If they are still not willing, I will thank them for their time and report the refusal to my supervisor for proper documentation.'},
+  {cat:'skills',   q:'How important is data accuracy in this job?',a:'Data accuracy is the most critical part of the job. All project results and recommendations depend on the data collected. Even small mistakes can lead to wrong conclusions, so I always double-check my entries before submitting.'},
+  {cat:'field',    q:'Are you comfortable traveling across different union councils in Lahore?',a:'Yes, I am fully comfortable traveling within different areas of Lahore. I understand that fieldwork requires flexibility and I am ready to work according to the project schedule and location requirements.'},
+  {cat:'skills',   q:'Can you use mobile survey applications?',a:'Yes, I am comfortable using mobile applications for data entry. My IT background helps me quickly learn new tools. I can operate mobile survey apps, manage forms, and ensure data is submitted correctly and on time.'},
+  {cat:'scenario', q:'What will you do if you make a mistake in a survey form?',a:'I will immediately correct it using the proper correction method — for paper forms I will cross out with one line and initial it, and for digital forms I will update the entry. I will also inform my supervisor so the data stays accurate.'},
+  {cat:'field',    q:'What is the importance of respondent confidentiality?',a:'Respondents must know their personal information is protected. Confidentiality builds trust and encourages honest answers. I will never share respondent details with anyone outside the project team and will follow all data privacy guidelines.'},
+  {cat:'skills',   q:'How do you manage your time in the field?',a:'I plan my daily visits in advance, organize households geographically to reduce travel time, and set time goals for each survey. If I fall behind, I inform my supervisor early so the schedule can be adjusted.'},
+  {cat:'scenario', q:'What will you do if a respondent gives unclear or inconsistent answers?',a:'I will politely ask clarifying follow-up questions to get accurate information. I will not guide them toward a specific answer. If the response remains inconsistent, I will note it properly in the remarks section for my supervisor to review.'},
+  {cat:'skills',   q:'Can you work in a team with other enumerators?',a:'Yes, I work well in teams. I believe good coordination among team members improves field coverage and data quality. I am happy to share responsibilities, communicate openly, and support my colleagues when needed.'},
+  {cat:'scenario', q:'What will you do if it rains heavily during field visits?',a:'I will prioritize safety first and wait if it is unsafe to travel. I will inform my supervisor immediately and reschedule the affected visits. I will use the downtime to review completed forms or prepare for the next day.'},
+  {cat:'project',  q:'What type of respondents will you interview in this project?',a:'In this project I will interview household members about their waste management practices, as well as waste collection workers, informal recyclers, and possibly local community representatives in different union councils of Lahore.'},
+  {cat:'skills',   q:'How do you handle a language barrier with a respondent?',a:'I will use simple and clear Urdu or Punjabi depending on the respondent. If there is still a communication problem, I will involve a local community contact or inform my supervisor so that proper assistance can be arranged.'},
+  {cat:'intro',    q:'What are your greatest strengths as an Enumerator?',a:'My key strengths are attention to detail, communication, patience, and discipline. My technical background helps with data management, and my fieldwork experience helps me handle different types of respondents professionally and calmly.'},
+  {cat:'scenario', q:'What will you do if a household is locked or the person is not home?',a:'I will record the visit attempt with the time and address, and plan a return visit at a different time of day. I will make at least two to three attempts before reporting the household as non-contactable to my supervisor.'},
+  {cat:'field',    q:'How will you ensure your daily survey targets are completed?',a:'I will plan my route efficiently before heading to the field, track my progress throughout the day, and adjust my pace if needed. I will communicate with my supervisor if any factor is delaying my progress so solutions can be found quickly.'},
+  {cat:'scenario', q:'What will you do if a respondent becomes aggressive or rude?',a:'I will stay calm, speak politely, and de-escalate the situation without arguing. If the respondent continues to be hostile, I will thank them and leave safely. I will immediately report the incident to my supervisor for guidance.'},
+  {cat:'skills',   q:'What does research ethics mean to you?',a:'Research ethics means collecting data honestly, treating respondents with respect, protecting their privacy, and never manipulating information. I will always follow the ethical guidelines provided during training and never falsify any survey data.'},
+  {cat:'project',  q:'Why is this waste management research important?',a:'Poor waste management affects public health, the environment, and the economy. This research will help LWMC and government authorities understand current gaps and design better policies for cleaner and more efficient waste collection in Lahore.'},
+  {cat:'field',    q:'How will you dress and present yourself during fieldwork?',a:'I will dress professionally and modestly to be appropriate for community visits. Presenting myself properly builds trust with respondents and reflects positively on CERP and the project.'},
+  {cat:'scenario', q:'What will you do if your mobile device or survey app stops working?',a:'I will switch to paper backup forms if available, note the issue clearly, and inform my supervisor immediately. I will not guess or fill in data from memory — accuracy is more important than speed.'},
+  {cat:'skills',   q:'How do you stay motivated during long field days?',a:'I remind myself of the importance of the work and how accurate data helps improve real services. I also maintain a positive attitude, take short organized breaks, and stay focused on completing my daily targets professionally.'},
+  {cat:'scenario', q:'What will you do if you are unsure how to answer a respondent\'s question about the project?',a:'I will be honest and tell them I will check with my supervisor and get back to them. I will never give false information about the project. Clear and honest communication builds respondent trust.'},
+  {cat:'intro',    q:'Are you available for a 3 to 5 day training before the project starts?',a:'Yes, I am fully available and committed to attending the complete training period. Training is important for understanding the survey tools, project guidelines, and quality standards before going to the field.'},
+  {cat:'field',    q:'Will you be comfortable working with a partner of the opposite gender?',a:'Yes, I respect project requirements and understand that male and female pairs improve safety and communication during household visits. I will maintain professional conduct at all times.'},
+  {cat:'skills',   q:'How do you handle stress during fieldwork?',a:'I stay organized, breathe calmly, and focus on one task at a time. I also communicate with my team if I am overwhelmed. Good planning before each day reduces most field-related stress significantly.'},
+  {cat:'scenario', q:'What will you do if you see a colleague filling in false data?',a:'This is a serious ethical issue. I will privately speak to my colleague first. If the behaviour continues, I will report it to my supervisor. Data integrity is non-negotiable and protects the entire project.'},
+  {cat:'project',  q:'What are Union Councils and why are they relevant?',a:'Union Councils are the smallest administrative units in Lahore. This project covers multiple union councils to ensure the research captures waste management practices across different types of neighbourhoods and communities in the city.'},
+  {cat:'field',    q:'How will you handle a very long survey with a tired respondent?',a:'I will thank them for their time, briefly explain how much remains, and offer to continue at a pace that suits them. I can also offer a short break. The respondent\'s comfort directly affects the quality of their answers.'},
+  {cat:'skills',   q:'Can you read and write in Urdu and English?',a:'Yes, I can read and write in both Urdu and English. This helps me understand survey forms and instructions in English while communicating comfortably with respondents in Urdu during fieldwork.'},
+  {cat:'scenario', q:'What if you arrive at a location and find the address is incorrect?',a:'I will record the discrepancy accurately in my field notes, contact my supervisor for guidance, and move on to the next scheduled visit. I will not guess or skip the household without proper documentation.'},
+  {cat:'intro',    q:'How did you hear about this job opportunity?',a:'I learned about the CERP enumerator position through the job advertisement posted online. After reading about the project and organization, I felt this role closely matches my fieldwork and data collection experience and skills.'},
+  {cat:'skills',   q:'What is informed consent and how will you get it from respondents?',a:'Informed consent means the respondent voluntarily agrees to participate after understanding the purpose of the survey. I will explain the project clearly, tell them participation is optional, and ask for their verbal or written consent before beginning.'},
+  {cat:'scenario', q:'What will you do if you have two areas to cover but limited time?',a:'I will prioritize based on supervisor guidance and the project\'s survey targets. I will inform my supervisor about the time constraint early so decisions can be made on which areas to prioritize and whether additional support is needed.'},
+  {cat:'field',    q:'How will you record data for a respondent who cannot read or write?',a:'I will read each question to them clearly, listen to their answers carefully, and record their responses myself. I will confirm each answer back to them before moving on to ensure accuracy.'},
+  {cat:'skills',   q:'What does a good survey form completion look like?',a:'Every question answered, no blank spaces without a reason, consistent and logical responses, correct spelling of names and places, and the enumerator\'s code and date clearly marked. A completed form must be understandable to anyone who reads it.'},
+  {cat:'project',  q:'What do you know about informal recycling workers in Lahore?',a:'Informal recyclers, often called "kabari" workers, collect and sell recyclable materials like paper, plastic, and metal. This project likely includes them as key stakeholders because they play an important role in Lahore\'s waste chain outside the formal system.'},
+  {cat:'scenario', q:'What will you do if a community leader tries to influence how you collect data?',a:'I will politely explain that the survey must be conducted independently and that all answers must come directly from the respondent. I will report the interaction to my supervisor to ensure data integrity is protected.'},
+  {cat:'skills',   q:'Why is follow-up important in data collection?',a:'Follow-up ensures that missed or incomplete surveys are recovered, reducing gaps in the data. It also helps verify information when responses seem unclear. Good follow-up practice improves the overall quality and completeness of the dataset.'},
+  {cat:'field',    q:'What will you carry with you on a typical field day?',a:'I will carry my ID card, project introduction letter, survey forms or a charged mobile device with the app, a pen, field notes book, supervisor contact number, and any guidelines or maps provided during training.'},
+  {cat:'intro',    q:'Where do you see yourself in this project after three months?',a:'I want to be recognized as a reliable and high-performing enumerator with strong data quality. I hope to have contributed to completing the survey targets accurately and to have built good working relationships with my team and supervisor.'},
+  {cat:'scenario', q:'What will you do if the respondent speaks only Punjabi?',a:'I can communicate in Punjabi at a basic level. If needed, I will use simpler language and if the respondent still cannot be interviewed comfortably, I will report this to my supervisor so a suitable team member can be assigned.'},
+  {cat:'skills',   q:'How do you handle situations where you do not know the answer?',a:'I say honestly that I am not sure and that I will check with my supervisor. I never guess or provide incorrect information. This protects both the project\'s reputation and the respondent\'s trust.'},
+  {cat:'intro',    q:'Why should CERP hire you as an Enumerator?',a:'I am disciplined, honest, and experienced in fieldwork. I take data accuracy seriously, communicate respectfully with people from all backgrounds, and I am committed to completing my responsibilities on time. I will represent CERP professionally in every community I visit.'}
+];
+
+const supQs = [
+  {cat:'intro',    q:'Tell us about yourself and your relevant experience.',a:'My name is Azhar Khan. I have experience in field data collection, survey coordination, and team management. My IT and Data Science background helps me understand data quality, reporting, and monitoring. I am organized, responsible, and ready to lead a field team effectively.'},
+  {cat:'intro',    q:'Why are you applying for the Field Supervisor position?',a:'I believe I have the right combination of fieldwork experience, leadership ability, and technical knowledge for this role. I want to take on greater responsibility and contribute to the success of this project at a higher level.'},
+  {cat:'project',  q:'What is CERP and what kind of work does it do?',a:'CERP is the Centre for Economic Research in Pakistan. It conducts surveys, data analysis, and policy research to help improve public services and government decision-making through evidence-based findings.'},
+  {cat:'project',  q:'What is this LWMC project about?',a:'This project studies waste collection and recycling systems in Lahore in partnership with the Lahore Waste Management Company. The objective is to identify gaps in waste management and find ways to improve coordination between formal and informal waste systems.'},
+  {cat:'field',    q:'What is the main role of a Field Supervisor?',a:'A Field Supervisor manages and monitors enumerators, ensures surveys are completed accurately and on time, checks completed forms for quality, solves problems in the field, and reports daily progress to project managers.'},
+  {cat:'skills',   q:'How will you ensure the quality of data collected by your team?',a:'I will conduct daily briefings before fieldwork, accompany enumerators during initial visits, randomly re-check completed surveys, identify errors immediately, provide feedback, and report any quality issues to project management with proposed solutions.'},
+  {cat:'scenario', q:'An enumerator repeatedly makes errors in survey forms. What will you do?',a:'First I will identify the pattern of errors and sit down with the enumerator to explain the correct process with clear examples. I will arrange retraining if needed. If errors continue despite support, I will document the issue and escalate it formally to project management.'},
+  {cat:'scenario', q:'Two enumerators have a disagreement in the field. How do you handle it?',a:'I will separate them calmly and listen to both sides privately. I will remain neutral, identify the root cause, and find a professional resolution that keeps work on track. I will set clear expectations for professional conduct going forward.'},
+  {cat:'skills',   q:'How do you plan field assignments for your team?',a:'I review the survey area maps, divide union councils fairly based on team size and accessibility, assign pairs where required, set daily targets per enumerator, and share a clear schedule every morning with backup plans for common issues like refusals or absent respondents.'},
+  {cat:'field',    q:'How will you coordinate between enumerators and project management?',a:'I will maintain a daily progress log, submit reports to management at the end of each day, flag any issues immediately via phone or message, and ensure that instructions from management are communicated clearly and on time to all team members.'},
+  {cat:'scenario', q:'Your team is behind schedule and the deadline is close. How do you respond?',a:'I will first identify the cause of the delay. Then I will redistribute tasks, increase daily targets with team agreement, and communicate honestly with management about progress and the revised completion plan.'},
+  {cat:'skills',   q:'How do you motivate enumerators during a long and demanding project?',a:'I acknowledge their hard work regularly, communicate the importance of their contribution, resolve frustrations quickly, keep communication open and positive, and create a team atmosphere where everyone feels respected and supported.'},
+  {cat:'field',    q:'How will you handle a union council where community members are resistant to surveys?',a:'I will work with local community leadership to introduce the project and build trust. I will ensure enumerators have clear and respectful introductions, and I will personally visit resistant households to demonstrate how to approach them professionally.'},
+  {cat:'scenario', q:'You discover that an enumerator has been fabricating survey responses. What do you do?',a:'This is a serious integrity violation. I will immediately suspend that enumerator\'s data submissions and document the evidence. I will report the issue to project management and cooperate fully with any review process. All data submitted must be verified or recollected.'},
+  {cat:'skills',   q:'What does data quality control mean in fieldwork?',a:'Data quality control means regularly checking that surveys are complete, consistent, and accurately filled. It includes spot-checking forms, re-interviewing a sample of respondents to verify information, correcting errors before submission, and tracking error rates by enumerator.'},
+  {cat:'project',  q:'How would you handle interviewing waste workers as a sensitive respondent group?',a:'Waste workers may be cautious about sharing information. I will train enumerators to approach them respectfully, explain that the research is to improve their working conditions and not for punitive purposes, and ensure the interview environment feels safe and confidential.'},
+  {cat:'scenario', q:'One enumerator is always late and misses targets. What is your approach?',a:'I will have a private conversation to understand if there is a personal or logistical issue affecting their performance. I will set clear expectations and offer support. If the behaviour does not improve, I will document it and formally report to management with a recommendation for action.'},
+  {cat:'skills',   q:'How do you manage and track daily field progress?',a:'I use a daily tracking sheet listing each enumerator\'s assigned households, surveys completed, pending visits, and refusals. I review this at the end of each day and send a concise progress report to management with completion rates and any emerging issues.'},
+  {cat:'intro',    q:'What leadership qualities do you bring to this role?',a:'I bring calmness under pressure, clear communication, fairness, problem-solving ability, and genuine concern for my team\'s success. I lead by example, maintain discipline without being harsh, and always keep the project goals in focus.'},
+  {cat:'field',    q:'How will you ensure enumerators follow ethical research guidelines?',a:'During team briefings I will reinforce research ethics daily — no fabrication, no pressure on respondents, proper consent, and data confidentiality. I will model ethical behaviour myself and treat any violation seriously, regardless of who commits it.'},
+  {cat:'scenario', q:'A respondent calls and complains about how an enumerator treated them. What do you do?',a:'I will listen to the complaint respectfully and apologize for the negative experience. I will investigate by speaking with the enumerator and reviewing their visit records. Appropriate action will be taken and I will follow up with the respondent to confirm resolution.'},
+  {cat:'skills',   q:'How do you ensure enumerators understand the survey questions correctly?',a:'During training I will go through each question with the team, explain the objective, demonstrate how to ask it, and role-play difficult scenarios. I will also prepare a simple FAQ sheet that enumerators can refer to during fieldwork.'},
+  {cat:'project',  q:'What challenges do you expect in surveying different union councils?',a:'Challenges may include access to narrow streets and informal settlements, uncooperative respondents, hot weather, language differences, and locating specific households. I will plan for each with backup routes, rest breaks, and flexible scheduling.'},
+  {cat:'scenario', q:'Your team is given a new union council to cover on short notice. How do you organize it?',a:'I will quickly review the area on maps, estimate the number of households, redistribute my team\'s assignments, brief everyone on the new area, and adjust the day\'s schedule. I will inform management of the updated plan and expected timeline.'},
+  {cat:'skills',   q:'How do you write a field report for project management?',a:'A good field report includes: date and area covered, number of surveys completed vs target, key issues encountered, refusal rates, any data quality concerns, and recommended actions. It should be clear, factual, and submitted at a consistent time each day.'},
+  {cat:'field',    q:'How will you ensure the safety of female enumerators during fieldwork?',a:'Female enumerators will be paired appropriately, given clearly defined working hours, will not visit locations alone, and will have my contact number at all times. I will monitor their location progress during the day and ensure they complete work in safe conditions.'},
+  {cat:'intro',    q:'How do you handle pressure from management to increase speed without compromising quality?',a:'I acknowledge the pressure, communicate the trade-offs clearly, and propose a realistic plan that balances speed with quality. I will never encourage enumerators to cut corners on accuracy. A faster but flawed dataset serves no one.'},
+  {cat:'scenario', q:'Two areas need coverage simultaneously but you only have enough staff for one. What do you do?',a:'I will immediately report the resource gap to management and request additional enumerators or a timeline adjustment. In the meantime, I will prioritize the area with higher survey targets while clearly documenting the delay for the other area.'},
+  {cat:'skills',   q:'What does effective communication look like with your enumerator team?',a:'Effective communication means giving clear daily instructions, being available for questions throughout the day, responding quickly to field problems, holding brief end-of-day debriefs, and maintaining an open and respectful tone so team members feel comfortable raising issues.'},
+  {cat:'field',    q:'How will you conduct quality back-checks on completed surveys?',a:'I will randomly select 10-15% of completed surveys and revisit those households to verify key responses. I will compare the re-interview results with the original form. Significant differences will trigger a full review of that enumerator\'s work.'},
+  {cat:'intro',    q:'Why should CERP choose you as Field Supervisor over other candidates?',a:'I combine fieldwork experience, technical data skills, leadership ability, and a strong work ethic. I take responsibility seriously, lead fairly, and am fully committed to delivering high-quality data that this project depends on. I will protect the team and the data with equal dedication.'},
+  {cat:'skills',   q:'How do you train a new enumerator who has never done fieldwork before?',a:'I pair them with an experienced enumerator on their first day, walk them through the survey form question by question, role-play a full interview with them, accompany them on their first real visit, then review their first completed forms together with detailed feedback.'},
+  {cat:'scenario', q:'An enumerator reports feeling unsafe in their assigned area. What do you do?',a:'Safety comes first. I will immediately reassign them, personally assess the area, and inform management. I will not send anyone to a location I would not go to myself. The survey schedule can be adjusted — a team member\'s safety cannot.'},
+  {cat:'project',  q:'What key performance indicators would you track during this project?',a:'I would track: daily surveys completed vs target, refusal rate, data error rate per enumerator, average survey completion time, missed household follow-up rate, and report submission timeliness. These give a clear picture of both team performance and data quality.'},
+  {cat:'skills',   q:'How do you give constructive feedback to underperforming team members?',a:'I give feedback privately, focus on specific behaviours rather than character, explain the impact of the issue on the project, and offer clear steps for improvement. I follow up after to see if the guidance helped and acknowledge improvement when it occurs.'},
+  {cat:'field',    q:'How will you coordinate with local authorities or community leaders if needed?',a:'I will introduce myself and the project professionally, explain our objectives and how the research benefits the community, obtain any necessary permissions, and maintain a respectful working relationship. I will keep management informed of any formal interactions.'},
+  {cat:'scenario', q:'Your project manager asks you to submit data before it has been fully quality-checked. What do you do?',a:'I will communicate the risk clearly to the manager — submitting unchecked data can affect research results. I will propose a realistic shortened timeline for a basic check, or submit with a clear note that a full quality review is still pending.'},
+  {cat:'skills',   q:'How do you maintain your own productivity while also managing your team?',a:'I organize my supervisor tasks in defined time blocks — team coordination in the morning, field monitoring midday, quality checks in the afternoon, and reporting in the evening. This structure allows me to stay on top of my own responsibilities without neglecting my team.'},
+  {cat:'intro',    q:'What would you do in your first week as Field Supervisor?',a:'I would attend all training sessions fully, build rapport with my enumerator team, understand the survey tools and quality standards deeply, review the assigned union councils on maps, identify potential challenges, and establish clear daily routines for briefings and reporting.'},
+  {cat:'scenario', q:'A household initially agrees but changes their mind mid-survey. What happens?',a:'I instruct enumerators to stop the survey immediately and respectfully. Participation is always voluntary. The partial data must not be submitted. The household is recorded as a withdrawal and reported to management. We move to the next planned household.'},
+  {cat:'field',    q:'How will you handle areas with very low survey completion rates?',a:'I will visit those areas personally to understand the reason for refusals, adjust the approach or introduction, consider different visiting times, coordinate with local community contacts, and report the issue to management if systemic barriers exist.'},
+  {cat:'skills',   q:'How do you handle team members who are stronger performers than others?',a:'I assign stronger team members to more challenging areas while ensuring they do not feel overburdened. I also use their experience to support weaker team members through informal peer learning. Equal acknowledgement across the team prevents resentment.'},
+  {cat:'project',  q:'How does this research potentially benefit Lahore\'s waste management system?',a:'By collecting accurate data on waste flows, worker conditions, household practices, and coordination gaps, this research can provide LWMC and policymakers with evidence to improve collection routes, integrate informal recyclers, and design better waste reduction programs.'},
+  {cat:'scenario', q:'You notice an enumerator skipping questions to save time. What do you do?',a:'I will immediately and privately address this with the enumerator. I will explain that incomplete surveys compromise the entire research and cannot be submitted. I will review their previously submitted forms and correct or flag any incomplete data.'},
+  {cat:'skills',   q:'What role does documentation play in field supervision?',a:'Documentation is essential. It creates a record of what was done, where, when, and by whom. Good documentation allows management to track progress, audit quality, resolve disputes, and learn from what worked or did not work for future projects.'},
+  {cat:'field',    q:'How will you handle an enumerator who disagrees with your decisions?',a:'I will listen to their concern respectfully and consider if they have a valid point. If the decision was correct, I will explain my reasoning clearly. I welcome professional input, but ultimately I am accountable for team decisions and will communicate that with respect.'},
+  {cat:'intro',    q:'Are you available for the full project duration starting 8 June 2026?',a:'Yes, I am fully committed to the project from the start date. I understand the importance of continuity in field supervision and will ensure I am present, available, and fully engaged throughout the project period.'},
+  {cat:'scenario', q:'A natural event like heavy flooding affects your field area. How do you respond?',a:'I will immediately suspend field activities in affected areas and ensure all team members are safe. I will report to management, document the affected areas and missed surveys, and propose a revised plan for when conditions improve. Team safety is always the top priority.'},
+  {cat:'skills',   q:'What is the difference between monitoring and supervision in fieldwork?',a:'Monitoring is tracking progress and output — are targets being met, is data being collected. Supervision is actively guiding and supporting the team — are they doing it correctly, do they need help, are quality standards being maintained. Both are equally important for a successful project.'},
+  {cat:'scenario', q:'How will you handle it if an enumerator quits mid-project?',a:'I will immediately inform management and document the resignation. I will reassign their pending households fairly among the remaining team, assess if the timeline needs adjusting, and recommend a replacement if one is needed. I will ensure continuity without overburdening the team.'}
+];
+
+/* ═══════════════════════════════════════════
+   MCQ DATA  — 50 Enumerator + 50 Supervisor
+   Each: { q, opts:[A,B,C,D], ans:0-3 }
+═══════════════════════════════════════════ */
+const enumMcqs = [
+  {q:'What does CERP stand for?', opts:['Centre for Economic Research in Pakistan','Centre for Educational Reform in Punjab','Commission for Economic Research and Policy','Council for Environmental Research in Pakistan'], ans:0},
+  {q:'Which company is CERP collaborating with for this waste management project?', opts:['KMC','LWMC','WASA','LESCO'], ans:1},
+  {q:'What is the primary task of an Enumerator?', opts:['Managing the project budget','Supervising other team members','Collecting accurate data from the field','Writing research reports'], ans:2},
+  {q:'What should you do first when meeting a new respondent?', opts:['Start filling the survey form immediately','Greet them, introduce yourself and explain the survey purpose','Ask for their national ID card','Call your supervisor'], ans:1},
+  {q:'If a respondent refuses to participate, what is the correct response?', opts:['Report them to local authorities','Pressure them until they agree','Politely thank them and document the refusal','Skip their household without recording anything'], ans:2},
+  {q:'LWMC stands for:', opts:['Lahore Water Management Company','Lahore Waste Management Company','Lahore Works and Maintenance Corporation','Lahore Welfare and Municipal Committee'], ans:1},
+  {q:'Which city is the main focus of this research project?', opts:['Karachi','Islamabad','Lahore','Peshawar'], ans:2},
+  {q:'What is the application deadline for this project?', opts:['1 May 2026','22 May 2026','8 June 2026','30 June 2026'], ans:1},
+  {q:'When is the expected job start date?', opts:['1 May 2026','22 May 2026','8 June 2026','1 July 2026'], ans:2},
+  {q:'How long is the mandatory training for shortlisted candidates?', opts:['1 day','3–5 days','1 week','2 weeks'], ans:1},
+  {q:'What is the smallest administrative unit in Lahore where surveys will be conducted?', opts:['District','Tehsil','Union Council','Mohalla'], ans:2},
+  {q:'What should an Enumerator carry on a typical field day?', opts:['Only a mobile phone','ID card, forms/device, pen, supervisor contact, field notes','Just the survey forms','A laptop and printer'], ans:1},
+  {q:'What does "informed consent" mean?', opts:['The supervisor approves the data','The respondent voluntarily agrees after understanding the purpose','The government gives permission for surveys','The respondent signs a legal contract'], ans:1},
+  {q:'If your mobile survey app stops working, you should:', opts:['Guess the answers and submit later','Skip the household and move on','Switch to paper backup and inform your supervisor','Wait until tomorrow to continue'], ans:2},
+  {q:'How should you correct a mistake on a paper survey form?', opts:['Use correction fluid to erase it','Tear the page and restart','Cross out with one line, initial it, write the correction','Ask the respondent to fix it'], ans:2},
+  {q:'Which of these is an example of violating respondent confidentiality?', opts:['Keeping the form locked away','Sharing respondent details with a neighbour','Submitting the survey to your supervisor','Recording anonymous responses'], ans:1},
+  {q:'What are informal recyclers in Lahore commonly called?', opts:['Sanitation workers','Kabari workers','LWMC staff','Field officers'], ans:1},
+  {q:'If a household is locked on your first visit, you should:', opts:['Mark it as "completed" and move on','Record the attempt and return at a different time','Skip it permanently','Call the police'], ans:1},
+  {q:'What is research ethics in fieldwork?', opts:['Following the fastest data collection method','Collecting data honestly, respecting respondents, and protecting privacy','Giving respondents gifts to participate','Recording only positive responses'], ans:1},
+  {q:'Male and female enumerators working in pairs is done to:', opts:['Save transport costs','Improve safety and communication during household visits','Complete surveys twice as fast','Reduce the number of team members needed'], ans:1},
+  {q:'If a respondent speaks only Punjabi and you struggle to communicate, you should:', opts:['Guess their answers','Skip the interview','Inform your supervisor so a suitable team member can be assigned','End fieldwork for the day'], ans:2},
+  {q:'Which of the following is NOT a responsibility of an Enumerator?', opts:['Conducting interviews','Filling survey forms accurately','Managing and supervising other enumerators','Visiting households'], ans:2},
+  {q:'What should you do if a community leader tries to influence how you collect data?', opts:['Follow their instructions','Politely refuse and report the interaction to your supervisor','Stop fieldwork in that area','Accept their help to speed up the survey'], ans:1},
+  {q:'Why is data accuracy described as "extremely important"?', opts:['Because it helps enumerators get paid faster','Because research decisions and recommendations depend on correct data','Because the government requires a specific number of surveys','Because it impresses the project manager'], ans:1},
+  {q:'What should you include at the end of every completed survey form?', opts:['A photograph of the respondent','Your mobile number','Your enumerator code and the date','The respondent\'s signature only'], ans:2},
+  {q:'If a respondent gives inconsistent answers, you should:', opts:['Submit the form as-is','Ask polite clarifying questions and note the issue in remarks','Change the answer to something that makes sense','End the interview immediately'], ans:1},
+  {q:'What does "back-checking" in fieldwork mean?', opts:['Reviewing your own notes at the end of the day','Re-visiting a sample of households to verify responses','Checking your survey form before printing','Asking your supervisor to review your work'], ans:1},
+  {q:'Before going to the field each day, an Enumerator should:', opts:['Wait for the supervisor to assign tasks in the field','Plan their route, review survey targets and prepare materials','Fill in survey responses in advance to save time','Only go when specifically called by the project manager'], ans:1},
+  {q:'Which of the following best describes what CERP does?', opts:['It manufactures recycling equipment','It builds sanitation infrastructure in Pakistan','It conducts research, surveys and analysis to improve public policy','It manages garbage collection directly in Lahore'], ans:2},
+  {q:'If you are unsure how to answer a respondent\'s question about the project, you should:', opts:['Give your personal opinion','Make up an answer to sound professional','Tell them honestly you will check and get back to them','Ignore the question and continue the survey'], ans:2},
+  {q:'What should you do if a colleague is fabricating survey data?', opts:['Ignore it — it is not your responsibility','Join in to save time','Speak to the colleague first, then report it to the supervisor if it continues','Report directly to the police'], ans:2},
+  {q:'How should an Enumerator dress for field visits?', opts:['Casually, in comfortable clothes only','Professionally and modestly, appropriate for community visits','In LWMC branded uniform always','In traditional local dress only'], ans:1},
+  {q:'What does the project aim to study about informal recyclers?', opts:['How to replace them with machines','How they can coordinate better with LWMC\'s formal waste system','How many of them are working illegally','Their personal income levels only'], ans:1},
+  {q:'If heavy rain prevents field visits, what is the best action?', opts:['Continue working regardless of safety','Inform your supervisor, reschedule visits, and use the time to review completed forms','File a report with the government','Go home and don\'t inform anyone'], ans:1},
+  {q:'Which skill is most essential for an Enumerator?', opts:['Computer programming','Accurate data collection and clear communication','Financial management','Legal knowledge'], ans:1},
+  {q:'What is the purpose of a project introduction letter carried in the field?', opts:['To replace the survey form if lost','To help respondents identify you as a legitimate researcher','To claim payment from respondents','To get discounts on transport'], ans:1},
+  {q:'What happens to partial survey data if a respondent withdraws mid-survey?', opts:['It must be submitted as-is','It is saved automatically on the device','It must not be submitted — the withdrawal is recorded instead','The supervisor decides what to do with it'], ans:2},
+  {q:'If you have two areas to cover but not enough time, you should:', opts:['Cover both quickly by skipping some questions','Inform the supervisor early and prioritize based on guidance','Cover the area closest to home first','Skip the second area without reporting'], ans:1},
+  {q:'What is the main goal of this waste management research project?', opts:['To punish waste workers for illegal dumping','To identify how waste collection and recycling can be improved in Lahore','To privatize LWMC operations','To reduce the number of sanitation workers'], ans:1},
+  {q:'After completing a survey, what is the immediate next step?', opts:['Call the respondent to thank them','Submit the form and move to the next assigned household','Take a break for at least one hour','Wait for the supervisor to review it before moving on'], ans:1},
+  {q:'How many visit attempts should be made before marking a household as non-contactable?', opts:['One','At least two to three','Five or more','Just one, then report immediately'], ans:1},
+  {q:'What type of organization is CERP primarily?', opts:['Government ministry','Private company','Research organization','Non-profit advocacy group'], ans:2},
+  {q:'Respondent confidentiality means:', opts:['Respondents must keep the survey questions secret','Personal information is protected and not shared outside the project team','Respondents cannot share their own answers with anyone','The survey results are kept from the government'], ans:1},
+  {q:'If a respondent cannot read or write, the Enumerator should:', opts:['Ask a family member to fill the form','Read each question aloud and record their spoken answers','Skip that household','Give them a simpler version of the form'], ans:1},
+  {q:'Why is follow-up important in data collection?', opts:['It helps the enumerator earn more','It ensures missed or incomplete surveys are recovered and data quality improves','It gives enumerators extra time in the field','It is required by government law'], ans:1},
+  {q:'The training before this project is important because:', opts:['It is a legal requirement to get paid','It teaches survey tools, project guidelines and quality standards','It is a chance to meet other candidates','It replaces fieldwork experience'], ans:1},
+  {q:'What should an Enumerator do to handle stress during fieldwork?', opts:['Stop work and rest for the day','Stay organized, focus on one task at a time, and communicate with the team if overwhelmed','Ignore the stress and push through without breaks','Ask a family member to help with the workload'], ans:1},
+  {q:'Which of these is the correct way to plan your field route?', opts:['Visit in random order based on availability','Organize households geographically to reduce travel time','Always start from the furthest household first','Follow alphabetical order of household names'], ans:1},
+  {q:'What should you say when you do not know the answer to a question in the field?', opts:['Make an educated guess','Say you are not sure and will check with your supervisor','Change the subject and move on','Tell the respondent the question is not important'], ans:1},
+  {q:'Which of the following groups will likely be interviewed in this project?', opts:['Only LWMC government staff','Only wealthy neighbourhoods','Household members, waste collection workers and informal recyclers','Only school children'], ans:2}
+];
+
+const supMcqs = [
+  {q:'What is the primary responsibility of a Field Supervisor?', opts:['Conducting all surveys personally','Managing enumerators and ensuring quality data collection','Writing the final research report','Negotiating with LWMC management'], ans:1},
+  {q:'How should a Field Supervisor respond if an enumerator is found fabricating data?', opts:['Warn them and continue as normal','Immediately suspend their submissions, document the issue, and report to management','Cover it up to protect the project timeline','Ask other enumerators to redo that person\'s work quietly'], ans:1},
+  {q:'What percentage of completed surveys should be randomly back-checked?', opts:['1–2%','5%','10–15%','50%'], ans:2},
+  {q:'What does a daily field report from a supervisor typically include?', opts:['Personal opinions about team members','Surveys completed vs target, issues encountered, refusal rates and recommendations','A list of household addresses only','The supervisor\'s own survey responses'], ans:1},
+  {q:'If two enumerators have a conflict, what should the supervisor do first?', opts:['Immediately dismiss one of them','Listen to both sides privately and find a neutral resolution','Ignore it and let them resolve it themselves','Report it to police'], ans:1},
+  {q:'LWMC stands for:', opts:['Lahore Water Management Committee','Lahore Waste Management Company','Labour Welfare and Municipal Commission','Lahore Works Management Corporation'], ans:1},
+  {q:'A Field Supervisor is responsible for:', opts:['Paying enumerators their salaries','Monitoring survey quality, managing the team and reporting to project management','Designing the research methodology','Procuring survey equipment from vendors'], ans:1},
+  {q:'If an enumerator repeatedly makes errors despite guidance, the supervisor should:', opts:['Fire them on the spot','Ignore it as it will improve over time','Retrain them, document the pattern, and escalate formally if it continues','Submit their flawed data anyway to meet targets'], ans:2},
+  {q:'What is the purpose of a morning briefing before fieldwork begins?', opts:['To check enumerators\' attendance only','To give clear daily instructions, clarify guidelines and review targets','To collect mobile devices from the team','To discuss personal matters'], ans:1},
+  {q:'What is back-checking in field supervision?', opts:['Reviewing the previous day\'s targets','Re-visiting a sample of households to verify enumerator data accuracy','Checking survey forms for spelling errors only','Returning to the office before fieldwork ends'], ans:1},
+  {q:'What should a supervisor do if an enumerator feels unsafe in their assigned area?', opts:['Tell them to continue anyway','Immediately reassign them and inform management — safety is the top priority','Ask them to go with a colleague without informing management','Reduce their target for the day'], ans:1},
+  {q:'A good Field Supervisor should track which of these KPIs?', opts:['Number of cups of tea consumed per day','Surveys completed vs target, refusal rates, and error rates per enumerator','Only the number of households visited','Personal preferences of respondents'], ans:1},
+  {q:'When a project manager pressures the supervisor to submit unchecked data, the supervisor should:', opts:['Submit it immediately without question','Communicate the risk clearly and propose a realistic basic quality check first','Ignore the instruction and not submit anything','Ask enumerators to check their own data'], ans:1},
+  {q:'How should a supervisor plan field assignments among enumerators?', opts:['Assign all areas to the most experienced enumerator','Divide union councils fairly, assign pairs where needed, and set daily targets with schedules','Let enumerators choose their own areas','Assign randomly by lottery'], ans:1},
+  {q:'If a household withdraws consent mid-survey, the supervisor should instruct the enumerator to:', opts:['Submit the partial data to avoid losing the visit','Continue quickly before the respondent changes their mind','Stop immediately, record the withdrawal and move to the next household','Ask a family member to complete the remaining questions'], ans:2},
+  {q:'Waste workers should be approached during interviews with:', opts:['Authority and formal questions','Respect, and an explanation that the research aims to improve their working conditions','Suspicion about illegal activities','Urgency to complete the survey quickly'], ans:1},
+  {q:'What is the difference between monitoring and supervision?', opts:['They are the same thing','Monitoring tracks output and progress; supervision guides, supports and ensures quality','Monitoring is done by management only; supervision is for enumerators','Supervision is done remotely; monitoring is done in the field'], ans:1},
+  {q:'If a community leader tries to interfere with data collection, the supervisor should:', opts:['Follow their instructions to maintain local cooperation','Politely refuse, explain project independence, and report the interaction to management','Stop fieldwork in that union council','Let enumerators decide how to handle it'], ans:1},
+  {q:'How should constructive feedback be delivered to an underperforming enumerator?', opts:['Publicly in front of the team to set an example','Privately, focusing on specific behaviours, impact and clear improvement steps','Only in writing via a formal letter','By comparing them negatively to better-performing team members'], ans:1},
+  {q:'If an enumerator quits mid-project, what should the supervisor do first?', opts:['Immediately advertise for a replacement independently','Inform management, document the resignation and redistribute pending work fairly','Ask another enumerator to double their workload','Submit incomplete data for that enumerator\'s area'], ans:1},
+  {q:'What is the purpose of pairing male and female enumerators?', opts:['To reduce the number of enumerators needed','To improve safety and communication during household visits','To satisfy a government gender quota','To cover more area per day'], ans:1},
+  {q:'A Field Supervisor should submit progress reports to management:', opts:['Weekly only','At the end of each day','Only when there is a problem','At the start of each month'], ans:1},
+  {q:'Which approach helps motivate enumerators during a demanding project?', opts:['Threatening them with salary cuts for poor performance','Acknowledging hard work, resolving frustrations quickly and keeping communication positive','Assigning them more work when targets are met','Reducing daily targets to avoid stress'], ans:1},
+  {q:'If an area has very low survey completion rates, the supervisor should:', opts:['Report it to management and abandon the area','Personally visit the area, identify reasons for refusals and adjust the approach','Assign it to a different project entirely','Submit whatever data is available'], ans:1},
+  {q:'What is the correct action when a new union council is added on short notice?', opts:['Refuse until given more notice','Review the area on maps, redistribute assignments and brief the team before starting','Send only one enumerator to assess it','Delay the original areas to focus on the new one'], ans:1},
+  {q:'Why is documentation important in field supervision?', opts:['It helps the supervisor avoid blame','It creates a verifiable record of progress, quality and decisions for management review','It is only needed for government audits','It replaces the need for daily briefings'], ans:1},
+  {q:'How many times should a household be visited before marking it as non-contactable?', opts:['Once','Twice','At least two to three times at different times of day','Five or more times'], ans:2},
+  {q:'A supervisor maintains productivity while managing the team by:', opts:['Doing all field visits themselves','Organizing tasks in time blocks — coordination, monitoring, quality checks and reporting','Delegating all responsibilities to the senior enumerator','Working overtime every day'], ans:1},
+  {q:'What is the most important quality in a Field Supervisor during a crisis?', opts:['Speed — completing tasks faster than normal','Remaining calm, organizing tasks clearly and communicating effectively with the team','Blaming enumerators to protect their own record','Immediately contacting media'], ans:1},
+  {q:'Training enumerators who have never done fieldwork should begin with:', opts:['Sending them straight to difficult areas','Pairing them with an experienced enumerator and role-playing interviews before real visits','Giving them a written test only','Assigning them the largest area first'], ans:1},
+  {q:'Which of the following is a sign of good data quality control?', opts:['All surveys submitted on time regardless of accuracy','A low number of back-checks to save time','Regular spot-checks, error tracking per enumerator and correction before submission','Letting enumerators self-report their own errors'], ans:2},
+  {q:'What does KPI stand for in project management?', opts:['Key Project Index','Key Performance Indicator','Knowledge and Practice Instrument','Key Personnel Information'], ans:1},
+  {q:'If an enumerator skips questions to save time, the supervisor should:', opts:['Allow it if daily targets are being met','Privately address it, explain the impact and review their previously submitted forms','Reduce their target permanently','Ignore it as long as the data looks reasonable'], ans:1},
+  {q:'CERP uses research to:', opts:['Make commercial investments in Pakistan','Provide evidence-based findings to improve government services and public policy','Directly manage government departments','Replace government employees with researchers'], ans:1},
+  {q:'Coordinating with local community leaders before surveys helps to:', opts:['Allow them to influence respondent answers','Build trust and reduce resistance to the survey process','Replace the project introduction process','Give leaders authority over the data'], ans:1},
+  {q:'A supervisor should flag issues to management:', opts:['Only at the end of the project','At the weekly report meeting','Immediately, as soon as issues arise','Only if they affect more than half the team'], ans:2},
+  {q:'What is the supervisor\'s role in ethical fieldwork?', opts:['Ethics is the responsibility of individual enumerators only','Reinforce ethical guidelines daily, model ethical behaviour and treat any violation seriously','Avoid discussing ethics in the field to save time','Only report ethics violations at the end of the project'], ans:1},
+  {q:'When a respondent complains about an enumerator\'s behaviour, the supervisor should:', opts:['Dismiss the complaint to protect the team','Listen respectfully, investigate and take appropriate action, then follow up with the respondent','Ask other enumerators what they think happened','Immediately dismiss the enumerator'], ans:1},
+  {q:'What should a supervisor do in their first week on the project?', opts:['Start fieldwork immediately without training','Attend training fully, build team rapport, study survey tools and plan for field challenges','Wait until the team is fully assembled before doing anything','Focus only on submitting the first batch of surveys'], ans:1},
+  {q:'Stronger enumerators should be assigned to:', opts:['The easiest areas so they finish quickly','More challenging areas, while also being used to support weaker team members','The same areas as weak enumerators to compensate','Management tasks instead of fieldwork'], ans:0},
+  {q:'What happens if an enumerator\'s area is flooded during fieldwork?', opts:['Continue working — missing data is worse than being unsafe','Immediately suspend work in that area, ensure safety and inform management','Submit estimated data for the missed households','Ask other enumerators to cover the area the same day'], ans:1},
+  {q:'How do supervisors build trust in communities that are resistant to surveys?', opts:['By threatening formal consequences for non-participation','By working with community leaders, using respectful introductions and personally demonstrating the approach','By offering financial incentives to respondents','By replacing enumerators with local volunteers'], ans:1},
+  {q:'What is the supervisor\'s responsibility regarding female enumerator safety?', opts:['Female enumerators must manage their own safety','Ensure they are paired appropriately, given defined hours and have emergency contact at all times','Assign them only to office-based tasks','Allow them to work alone if they prefer'], ans:1},
+  {q:'Why is it important for a supervisor to remain calm under pressure?', opts:['It impresses the project manager','Calm leadership helps the team stay productive and find solutions rather than panic','It means the supervisor does not have to make decisions','It reduces the number of surveys needed'], ans:1},
+  {q:'Which of the following best describes effective team communication?', opts:['Sending a single message at the start of the week','Clear daily instructions, quick responses to field problems, brief debriefs and an open respectful tone','Communicating only when there is an emergency','Letting enumerators communicate among themselves without supervisor involvement'], ans:1},
+  {q:'The difference between a good and poor field report is:', opts:['Good reports are longer','Good reports are clear, factual, cover key metrics and are submitted consistently on time','Good reports include personal opinions','Good reports only highlight successes'], ans:1},
+  {q:'Which approach is correct when an enumerator disagrees with the supervisor\'s decision?', opts:['The supervisor must always change their decision if challenged','The enumerator\'s view is never relevant','Listen respectfully, consider the point, explain the reasoning if unchanged, and maintain accountability','End the disagreement by reassigning the enumerator'], ans:2},
+  {q:'What should a supervisor prioritize when two areas need simultaneous coverage?', opts:['Cover both poorly rather than one well','Report the gap to management, prioritize the higher-target area and document the delay for the other','Ask enumerators to work extra hours without notice','Combine both areas into one and reduce the sample size'], ans:1},
+  {q:'What does the Field Supervisor do at the end of each day?', opts:['Go home immediately after field visits end','Review progress, check form quality, update the tracking sheet and submit a report to management','Call each respondent to verify their answers','Only count the number of forms collected'], ans:1},
+  {q:'What best defines the Field Supervisor\'s role in data quality?', opts:['Ensuring the data looks good even if it is not accurate','Actively monitoring, checking and correcting data before submission to ensure accuracy and completeness','Letting enumerators self-manage quality without interference','Only reviewing data at the end of the project'], ans:1}
+];
+
+/* ═══════════════════════════════════════════
+   Q&A LOGIC
+═══════════════════════════════════════════ */
+let role = 'enum';
+let currentCat = 'all';
+let opened = new Set();
+
+function showSection(sec) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + sec).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', (i===0&&sec==='qa')||(i===1&&sec==='mcq')));
+}
+
+function switchRole(r) {
+  role = r;
+  document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', (i===0&&r==='enum')||(i===1&&r==='sup')));
+  currentCat = 'all';
+  document.querySelectorAll('.filter-btn').forEach((b, i) => b.classList.toggle('active', i===0));
+  document.getElementById('search-box').value = '';
+  opened = new Set();
+  render();
+}
+
+function setCat(cat, el) {
+  currentCat = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+function applyFilter() { render(); }
+
+function toggleQ(id) {
+  const ans = document.getElementById('ans-' + id);
+  const card = document.getElementById('card-' + id);
+  const chevron = document.getElementById('chev-' + id);
+  const isOpen = ans.style.maxHeight && ans.style.maxHeight !== '0px';
+  if (isOpen) {
+    ans.style.maxHeight = '0px';
+    card.classList.remove('open');
+    chevron.classList.remove('open');
+    opened.delete(id);
+  } else {
+    ans.style.maxHeight = (ans.scrollHeight + 40) + 'px';
+    card.classList.add('open');
+    chevron.classList.add('open');
+    opened.add(id);
+  }
+  updateStats();
+}
+
+function updateStats() {
+  const qs = role === 'enum' ? enumQs : supQs;
+  const done = opened.size;
+  const pct = Math.round((done / qs.length) * 100);
+  document.getElementById('st-total').textContent = qs.length;
+  document.getElementById('st-ans').textContent = done;
+  document.getElementById('st-pct').textContent = pct + '%';
+  document.getElementById('prog-bar').style.width = pct + '%';
+}
+
+function render() {
+  const qs = role === 'enum' ? enumQs : supQs;
+  const search = document.getElementById('search-box').value.toLowerCase();
+  const filtered = qs.filter(q => {
+    return (currentCat === 'all' || q.cat === currentCat) &&
+           (!search || q.q.toLowerCase().includes(search) || q.a.toLowerCase().includes(search));
+  });
+  const list = document.getElementById('q-list');
+  if (!filtered.length) {
+    list.innerHTML = '<div class="no-results">No questions match your search. Try a different filter or keyword.</div>';
+    updateStats(); return;
+  }
+  list.innerHTML = filtered.map(q => {
+    const gi = qs.indexOf(q);
+    const id = role + '-' + gi;
+    const isOpen = opened.has(id);
+    return `<div class="q-card${isOpen?' open':''}" id="card-${id}">
+      <div class="q-head" onclick="toggleQ('${id}')">
+        <span class="q-num">Q${gi+1}</span>
+        <span class="q-text">${q.q}</span>
+        <span class="q-pill pill-${q.cat}">${catLabels[q.cat]}</span>
+        <span class="q-chevron${isOpen?' open':''}" id="chev-${id}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </div>
+      <div class="q-ans" id="ans-${id}" style="max-height:${isOpen?'600px':'0px'};">
+        <div class="q-ans-inner">
+          <div class="ans-label">Sample Answer</div>
+          <div class="ans-text">${q.a}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  updateStats();
+}
+
+/* ═══════════════════════════════════════════
+   MCQ LOGIC
+═══════════════════════════════════════════ */
+let mcqRole = 'enum';
+let mcqState = {}; // id -> { chosen, correct }
+
+function switchMcqRole(r, el) {
+  mcqRole = r;
+  document.querySelectorAll('.mcq-role-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  mcqState = {};
+  renderMcq();
+}
+
+function resetMcq() {
+  mcqState = {};
+  renderMcq();
+}
+
+function chooseMcqOption(qIdx, optIdx) {
+  const id = mcqRole + '-' + qIdx;
+  if (mcqState[id]) return; // already answered
+  const qs = mcqRole === 'enum' ? enumMcqs : supMcqs;
+  const correct = qs[qIdx].ans === optIdx;
+  mcqState[id] = { chosen: optIdx, correct };
+  updateMcqCard(qIdx);
+  updateMcqStats();
+}
+
+function updateMcqCard(qIdx) {
+  const id = mcqRole + '-' + qIdx;
+  const state = mcqState[id];
+  if (!state) return;
+  const qs = mcqRole === 'enum' ? enumMcqs : supMcqs;
+  const q = qs[qIdx];
+  const letters = ['A','B','C','D'];
+  q.opts.forEach((opt, oi) => {
+    const el = document.getElementById('opt-' + id + '-' + oi);
+    if (!el) return;
+    el.classList.add('locked');
+    if (oi === q.ans) {
+      el.classList.add('correct');
+    } else if (oi === state.chosen && !state.correct) {
+      el.classList.add('wrong');
+    }
+  });
+  const card = document.getElementById('mcq-card-' + id);
+  if (card) {
+    card.classList.add('answered');
+    let tag = card.querySelector('.mcq-result-tag');
+    if (!tag) {
+      tag = document.createElement('div');
+      card.appendChild(tag);
+    }
+    tag.className = 'mcq-result-tag ' + (state.correct ? 'ok' : 'bad');
+    tag.textContent = state.correct ? '✓ Correct!' : '✗ Wrong — see correct answer highlighted in green';
+  }
+}
+
+function updateMcqStats() {
+  const qs = mcqRole === 'enum' ? enumMcqs : supMcqs;
+  const total = qs.length;
+  const answered = Object.keys(mcqState).filter(k => k.startsWith(mcqRole)).length;
+  const correct = Object.values(mcqState).filter(s => s.correct).length;
+  const wrong = answered - correct;
+  const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+  document.getElementById('mst-total').textContent = total;
+  document.getElementById('mst-correct').textContent = correct;
+  document.getElementById('mst-wrong').textContent = wrong;
+  document.getElementById('mst-score').textContent = pct + '%';
+  document.getElementById('mcq-prog').style.width = Math.round((answered / total) * 100) + '%';
+}
+
+function renderMcq() {
+  const qs = mcqRole === 'enum' ? enumMcqs : supMcqs;
+  const letters = ['A','B','C','D'];
+  const list = document.getElementById('mcq-list');
+  list.innerHTML = qs.map((q, qi) => {
+    const id = mcqRole + '-' + qi;
+    const state = mcqState[id];
+    const optsHtml = q.opts.map((opt, oi) => {
+      let cls = 'mcq-opt';
+      if (state) {
+        cls += ' locked';
+        if (oi === q.ans) cls += ' correct';
+        else if (state.chosen === oi && !state.correct) cls += ' wrong';
+      }
+      return `<div class="${cls}" id="opt-${id}-${oi}" onclick="chooseMcqOption(${qi},${oi})">
+        <span class="opt-letter">${letters[oi]}</span>
+        <span>${opt}</span>
+      </div>`;
+    }).join('');
+    let resultTag = '';
+    if (state) {
+      resultTag = `<div class="mcq-result-tag ${state.correct?'ok':'bad'}">${state.correct?'✓ Correct!':'✗ Wrong — correct answer highlighted in green'}</div>`;
+    }
+    return `<div class="mcq-card${state?' answered':''}" id="mcq-card-${id}">
+      <div class="mcq-q-row">
+        <span class="mcq-q-num">Q${qi+1}</span>
+        <span class="mcq-q-text">${q.q}</span>
+      </div>
+      <div class="mcq-options">${optsHtml}</div>
+      ${resultTag}
+    </div>`;
+  }).join('');
+  updateMcqStats();
+}
+
+// init
+render();
+renderMcq();
+</script>
+</body>
+</html>
