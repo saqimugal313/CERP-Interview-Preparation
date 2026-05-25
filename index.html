@@ -166,6 +166,55 @@
   .mcq-reset-btn { margin-top:2rem; padding:11px 28px; border-radius:var(--r); border:1px solid rgba(245,158,11,0.3); background:rgba(245,158,11,0.08); color:var(--accent3); font-size:14px; font-weight:500; font-family:'Sora',sans-serif; cursor:pointer; transition:all 0.2s; }
   .mcq-reset-btn:hover { background:rgba(245,158,11,0.14); border-color:rgba(245,158,11,0.5); }
 
+  /* ══════════════════════════════
+     PROJECT DETAILS SECTION
+  ══════════════════════════════ */
+  .pd-intro-box { background: linear-gradient(135deg, rgba(34,211,238,0.07) 0%, rgba(74,222,128,0.05) 100%); border: 1px solid rgba(34,211,238,0.18); border-radius: var(--r-lg); padding: 22px 24px; margin-bottom: 1.75rem; }
+  .pd-intro-box .pd-org-badge { display:inline-flex; align-items:center; gap:7px; font-family:'Space Mono',monospace; font-size:10px; color:var(--accent2); background:rgba(34,211,238,0.1); border:1px solid rgba(34,211,238,0.2); padding:3px 11px; border-radius:20px; letter-spacing:0.06em; margin-bottom:12px; }
+  .pd-intro-box p { font-size:14px; color:var(--muted); line-height:1.8; }
+  .pd-intro-box p + p { margin-top:10px; }
+
+  .pd-section-title { font-size:11px; font-weight:600; font-family:'Space Mono',monospace; color:var(--accent); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+  .pd-section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+  .pd-objectives { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:10px; margin-bottom:2rem; }
+  .pd-obj-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r); padding:14px 16px; display:flex; align-items:flex-start; gap:12px; transition:border-color 0.2s; }
+  .pd-obj-card:hover { border-color:var(--border2); }
+  .pd-obj-icon { font-size:18px; flex-shrink:0; margin-top:1px; }
+  .pd-obj-text { font-size:13px; color:var(--muted); line-height:1.5; }
+
+  .pd-activities { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:8px; margin-bottom:2rem; }
+  .pd-act-chip { background:var(--surface2); border:1px solid var(--border); border-radius:var(--r); padding:10px 14px; font-size:13px; color:var(--muted); display:flex; align-items:center; gap:9px; }
+  .pd-act-chip span.dot { width:6px; height:6px; border-radius:50%; background:var(--accent3); flex-shrink:0; }
+
+  .pd-roles-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:14px; margin-bottom:2rem; }
+  .pd-role-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden; }
+  .pd-role-header { padding:14px 18px 12px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:12px; }
+  .pd-role-icon { font-size:22px; }
+  .pd-role-title { font-size:15px; font-weight:600; color:#fff; }
+  .pd-role-sub   { font-size:12px; color:var(--muted); margin-top:2px; }
+  .pd-role-body  { padding:14px 18px; }
+  .pd-role-section-lbl { font-family:'Space Mono',monospace; font-size:10px; color:var(--accent3); text-transform:uppercase; letter-spacing:0.07em; margin-bottom:8px; margin-top:12px; }
+  .pd-role-section-lbl:first-child { margin-top:0; }
+  .pd-role-list { list-style:none; padding:0; display:flex; flex-direction:column; gap:5px; }
+  .pd-role-list li { font-size:13px; color:var(--muted); padding-left:16px; position:relative; line-height:1.5; }
+  .pd-role-list li::before { content:'›'; position:absolute; left:2px; color:var(--accent2); font-weight:700; }
+
+  .pd-faq-list { display:flex; flex-direction:column; gap:8px; margin-bottom:2rem; }
+  .pd-faq-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden; transition:border-color 0.2s; }
+  .pd-faq-card:hover { border-color:var(--border2); }
+  .pd-faq-card.open { border-color:rgba(34,211,238,0.3); }
+  .pd-faq-head { display:flex; align-items:flex-start; gap:12px; padding:13px 16px; cursor:pointer; user-select:none; }
+  .pd-faq-num { font-family:'Space Mono',monospace; font-size:11px; color:var(--accent2); min-width:26px; padding-top:2px; }
+  .pd-faq-q { font-size:14px; font-weight:500; color:var(--text); flex:1; line-height:1.5; }
+  .pd-faq-chev { width:20px; height:20px; display:flex; align-items:center; justify-content:center; color:var(--dim); transition:transform 0.25s; flex-shrink:0; }
+  .pd-faq-chev svg { width:14px; height:14px; }
+  .pd-faq-card.open .pd-faq-chev { transform:rotate(180deg); color:var(--accent2); }
+  .pd-faq-ans { max-height:0; overflow:hidden; transition:max-height 0.3s ease; }
+  .pd-faq-ans-inner { padding:0 16px 14px 54px; border-top:1px solid var(--border); }
+  .pd-faq-ans-lbl { font-family:'Space Mono',monospace; font-size:10px; color:var(--accent2); text-transform:uppercase; letter-spacing:0.07em; padding-top:12px; margin-bottom:7px; }
+  .pd-faq-ans-text { font-size:14px; color:var(--muted); line-height:1.75; }
+
   /* FOOTER */
   .footer { max-width:860px; margin:2rem auto 0; padding:1.5rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
   .footer-left  { font-size:12px; color:var(--dim); font-family:'Space Mono',monospace; }
@@ -177,6 +226,9 @@
     .tabs{flex-direction:column;}
     .q-ans-inner{padding-left:16px;}
     .mcq-controls{flex-direction:column;align-items:stretch;}
+    .pd-roles-grid{grid-template-columns:1fr;}
+    .pd-objectives{grid-template-columns:1fr 1fr;}
+    .pd-faq-ans-inner{padding-left:16px;}
   }
 </style>
 </head>
@@ -201,6 +253,7 @@
 <div class="nav-section">
   <button class="nav-btn active" onclick="showSection('qa')">&#128172; Q&amp;A Answers</button>
   <button class="nav-btn"        onclick="showSection('mcq')">&#9989; MCQ Practice Quiz</button>
+  <button class="nav-btn"        onclick="showSection('pd')">&#128196; Project Details</button>
 </div>
 
 <!-- ══════════════ Q&A SECTION ══════════════ -->
@@ -212,9 +265,11 @@
       <div class="stat"><div class="stat-label">Progress</div><div class="stat-val" id="st-pct">0%</div></div>
     </div>
     <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-bar"></div></div>
-    <div class="tabs">
+    <div class="tabs" style="flex-wrap:wrap;">
       <button class="tab active" onclick="switchRole('enum')">&#128101; Enumerator &nbsp;(50 Q)</button>
       <button class="tab"        onclick="switchRole('sup')">&#128203; Field Supervisor &nbsp;(50 Q)</button>
+      <button class="tab"        onclick="switchRole('dc')">&#128202; Data Collector &nbsp;(50 Q)</button>
+      <button class="tab"        onclick="switchRole('fa')">&#128736; Field Assistant &nbsp;(50 Q)</button>
     </div>
     <div class="filter-row">
       <div class="search-wrap"><input type="text" id="search-box" placeholder="Search any question or keyword..." oninput="applyFilter()" /></div>
@@ -239,6 +294,8 @@
     <div class="mcq-controls">
       <button class="mcq-role-btn active" onclick="switchMcqRole('enum',this)">&#128101; Enumerator (50 MCQ)</button>
       <button class="mcq-role-btn"        onclick="switchMcqRole('sup',this)">&#128203; Field Supervisor (50 MCQ)</button>
+      <button class="mcq-role-btn"        onclick="switchMcqRole('dc',this)">&#128202; Data Collector (50 MCQ)</button>
+      <button class="mcq-role-btn"        onclick="switchMcqRole('fa',this)">&#128736; Field Assistant (50 MCQ)</button>
       <button class="mcq-reset-btn" onclick="resetMcq()">&#8635; Reset Quiz</button>
     </div>
     <div class="mcq-stats">
@@ -251,6 +308,266 @@
     <div class="mcq-list" id="mcq-list"></div>
   </div>
 </div>
+
+<!-- ══════════════ PROJECT DETAILS SECTION ══════════════ -->
+<div id="sec-pd" class="section">
+  <div class="main">
+
+    <!-- Intro Box -->
+    <div class="pd-intro-box">
+      <div class="pd-org-badge">&#128197; CERP SWM PROJECT · LAHORE 2026</div>
+      <p>The <strong style="color:var(--text)">CERP SWM Project</strong> (Solid Waste Management Project) is a research-based field project conducted by the <strong style="color:var(--text)">Centre for Economic Research in Pakistan (CERP)</strong> in collaboration with the <strong style="color:var(--text)">Lahore Waste Management Company (LWMC)</strong>.</p>
+      <p>The purpose of this project is to study and improve the waste management and recycling system in Lahore. Researchers collect information from households, waste collectors, recycling agents, and community members to identify problems and suggest better solutions for urban cleanliness and waste management.</p>
+    </div>
+
+    <!-- Main Objectives -->
+    <div class="pd-section-title">Main Objectives of the Project</div>
+    <div class="pd-objectives">
+      <div class="pd-obj-card"><span class="pd-obj-icon">&#9851;</span><span class="pd-obj-text">Improve waste collection systems across Lahore</span></div>
+      <div class="pd-obj-card"><span class="pd-obj-icon">&#9855;</span><span class="pd-obj-text">Study recycling practices and their efficiency</span></div>
+      <div class="pd-obj-card"><span class="pd-obj-icon">&#128101;</span><span class="pd-obj-text">Understand public behaviour regarding cleanliness</span></div>
+      <div class="pd-obj-card"><span class="pd-obj-icon">&#128203;</span><span class="pd-obj-text">Improve coordination between public and private waste workers</span></div>
+      <div class="pd-obj-card"><span class="pd-obj-icon">&#128202;</span><span class="pd-obj-text">Collect accurate field data for research and policy-making</span></div>
+      <div class="pd-obj-card"><span class="pd-obj-icon">&#128270;</span><span class="pd-obj-text">Support evidence-based decision-making for urban management</span></div>
+    </div>
+
+    <!-- Field Activities -->
+    <div class="pd-section-title">Field Activities in the Project</div>
+    <div class="pd-activities">
+      <div class="pd-act-chip"><span class="dot"></span>Household surveys</div>
+      <div class="pd-act-chip"><span class="dot"></span>Interviews with community members</div>
+      <div class="pd-act-chip"><span class="dot"></span>Observation of waste collection points</div>
+      <div class="pd-act-chip"><span class="dot"></span>Monitoring waste management activities</div>
+      <div class="pd-act-chip"><span class="dot"></span>Data collection using tablets / mobile apps</div>
+      <div class="pd-act-chip"><span class="dot"></span>Reporting and documentation</div>
+      <div class="pd-act-chip"><span class="dot"></span>Team coordination and supervision</div>
+    </div>
+
+    <!-- Roles -->
+    <div class="pd-section-title">Job Roles &amp; Responsibilities</div>
+    <div class="pd-roles-grid">
+
+      <!-- Enumerator -->
+      <div class="pd-role-card">
+        <div class="pd-role-header">
+          <span class="pd-role-icon">&#128101;</span>
+          <div><div class="pd-role-title">Enumerator</div><div class="pd-role-sub">Field data collection through surveys &amp; interviews</div></div>
+        </div>
+        <div class="pd-role-body">
+          <div class="pd-role-section-lbl">Responsibilities</div>
+          <ul class="pd-role-list">
+            <li>Conduct household surveys and interviews</li>
+            <li>Ask questions clearly and politely</li>
+            <li>Record answers accurately on forms or devices</li>
+            <li>Use mobile / tablet apps for data entry</li>
+            <li>Visit assigned field locations on time</li>
+            <li>Maintain confidentiality of respondents</li>
+            <li>Submit completed surveys daily</li>
+            <li>Coordinate with supervisors</li>
+            <li>Follow project instructions and timelines</li>
+            <li>Report problems faced during fieldwork</li>
+          </ul>
+          <div class="pd-role-section-lbl">Required Skills</div>
+          <ul class="pd-role-list">
+            <li>Good communication and confidence</li>
+            <li>Basic computer / mobile skills</li>
+            <li>Time management and teamwork</li>
+            <li>Honest, responsible, and patient attitude</li>
+            <li>Attention to detail and ability to travel</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Field Assistant -->
+      <div class="pd-role-card">
+        <div class="pd-role-header">
+          <span class="pd-role-icon">&#128736;</span>
+          <div><div class="pd-role-title">Field Assistant</div><div class="pd-role-sub">Supports logistics, coordination &amp; documentation</div></div>
+        </div>
+        <div class="pd-role-body">
+          <div class="pd-role-section-lbl">Responsibilities</div>
+          <ul class="pd-role-list">
+            <li>Assist supervisors and enumerators in field activities</li>
+            <li>Arrange survey materials and equipment</li>
+            <li>Help manage attendance and schedules</li>
+            <li>Support data organization and documentation</li>
+            <li>Coordinate transportation and field logistics</li>
+            <li>Help respondents understand survey procedures</li>
+            <li>Monitor field operations when required</li>
+            <li>Ensure forms and devices are properly maintained</li>
+            <li>Provide administrative support to the team</li>
+          </ul>
+          <div class="pd-role-section-lbl">Required Skills</div>
+          <ul class="pd-role-list">
+            <li>Organizational and record-keeping skills</li>
+            <li>Communication and team coordination</li>
+            <li>Basic computer knowledge</li>
+            <li>Problem-solving and time management</li>
+            <li>Flexible and cooperative attitude</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Field Supervisor -->
+      <div class="pd-role-card">
+        <div class="pd-role-header">
+          <span class="pd-role-icon">&#128203;</span>
+          <div><div class="pd-role-title">Field Supervisor</div><div class="pd-role-sub">Manages field teams and ensures quality &amp; timelines</div></div>
+        </div>
+        <div class="pd-role-body">
+          <div class="pd-role-section-lbl">Responsibilities</div>
+          <ul class="pd-role-list">
+            <li>Supervise enumerators and field assistants</li>
+            <li>Monitor daily field activities</li>
+            <li>Ensure data quality and accuracy</li>
+            <li>Solve field-related problems</li>
+            <li>Verify completed surveys and conduct spot checks</li>
+            <li>Prepare daily progress reports</li>
+            <li>Coordinate with research managers</li>
+            <li>Ensure project timelines are followed</li>
+            <li>Train, guide and maintain discipline in the team</li>
+          </ul>
+          <div class="pd-role-section-lbl">Required Skills</div>
+          <ul class="pd-role-list">
+            <li>Leadership and team management</li>
+            <li>Strong communication and decision-making</li>
+            <li>Reporting, documentation and monitoring</li>
+            <li>Fieldwork experience and quality control</li>
+            <li>Ability to handle pressure professionally</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Data Collector -->
+      <div class="pd-role-card">
+        <div class="pd-role-header">
+          <span class="pd-role-icon">&#128202;</span>
+          <div><div class="pd-role-title">Data Collector</div><div class="pd-role-sub">Gathers and records information from respondents</div></div>
+        </div>
+        <div class="pd-role-body">
+          <div class="pd-role-section-lbl">Responsibilities</div>
+          <ul class="pd-role-list">
+            <li>Collect data from assigned respondents</li>
+            <li>Conduct interviews and surveys accurately</li>
+            <li>Verify collected information</li>
+            <li>Maintain confidentiality of all data</li>
+            <li>Use digital tools or forms for data entry</li>
+            <li>Submit reports to supervisors</li>
+            <li>Follow research guidelines and ethics</li>
+            <li>Maintain professionalism during fieldwork</li>
+          </ul>
+          <div class="pd-role-section-lbl">Required Skills</div>
+          <ul class="pd-role-list">
+            <li>Data recording accuracy and observation skills</li>
+            <li>Basic technical / mobile skills</li>
+            <li>Honesty, integrity and attention to detail</li>
+            <li>Time management and independence</li>
+            <li>Patience and professionalism</li>
+          </ul>
+        </div>
+      </div>
+
+    </div><!-- /pd-roles-grid -->
+
+    <!-- Common Interview FAQ -->
+    <div class="pd-section-title">Common Interview Questions About the Project</div>
+    <div class="pd-faq-list" id="pd-faq-list">
+
+      <div class="pd-faq-card" id="pdfaq-0">
+        <div class="pd-faq-head" onclick="togglePdFaq(0)">
+          <span class="pd-faq-num">Q1</span>
+          <span class="pd-faq-q">What is CERP?</span>
+          <span class="pd-faq-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+        </div>
+        <div class="pd-faq-ans" id="pdfaq-ans-0"><div class="pd-faq-ans-inner"><div class="pd-faq-ans-lbl">Answer</div><div class="pd-faq-ans-text">CERP stands for Centre for Economic Research in Pakistan. It is a research organization that works on surveys, policy research, data analysis, and social development projects to improve public services in Pakistan.</div></div></div>
+      </div>
+
+      <div class="pd-faq-card" id="pdfaq-1">
+        <div class="pd-faq-head" onclick="togglePdFaq(1)">
+          <span class="pd-faq-num">Q2</span>
+          <span class="pd-faq-q">What is the purpose of the SWM project?</span>
+          <span class="pd-faq-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+        </div>
+        <div class="pd-faq-ans" id="pdfaq-ans-1"><div class="pd-faq-ans-inner"><div class="pd-faq-ans-lbl">Answer</div><div class="pd-faq-ans-text">The purpose is to improve waste collection, recycling systems, and urban cleanliness in Lahore through research and accurate field data collection. The findings help policymakers make better decisions about waste management.</div></div></div>
+      </div>
+
+      <div class="pd-faq-card" id="pdfaq-2">
+        <div class="pd-faq-head" onclick="togglePdFaq(2)">
+          <span class="pd-faq-num">Q3</span>
+          <span class="pd-faq-q">What does LWMC stand for?</span>
+          <span class="pd-faq-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+        </div>
+        <div class="pd-faq-ans" id="pdfaq-ans-2"><div class="pd-faq-ans-inner"><div class="pd-faq-ans-lbl">Answer</div><div class="pd-faq-ans-text">LWMC stands for Lahore Waste Management Company. It is the government body responsible for solid waste collection and cleanliness in Lahore, and it is the key partner in this research project.</div></div></div>
+      </div>
+
+      <div class="pd-faq-card" id="pdfaq-3">
+        <div class="pd-faq-head" onclick="togglePdFaq(3)">
+          <span class="pd-faq-num">Q4</span>
+          <span class="pd-faq-q">Why is this project important?</span>
+          <span class="pd-faq-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+        </div>
+        <div class="pd-faq-ans" id="pdfaq-ans-3"><div class="pd-faq-ans-inner"><div class="pd-faq-ans-lbl">Answer</div><div class="pd-faq-ans-text">This project helps improve public cleanliness, environmental conditions, recycling systems, and waste management policies in Lahore. It provides evidence that government and organizations can use to make better decisions for citizens.</div></div></div>
+      </div>
+
+      <div class="pd-faq-card" id="pdfaq-4">
+        <div class="pd-faq-head" onclick="togglePdFaq(4)">
+          <span class="pd-faq-num">Q5</span>
+          <span class="pd-faq-q">What type of data will be collected in this project?</span>
+          <span class="pd-faq-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+        </div>
+        <div class="pd-faq-ans" id="pdfaq-ans-4"><div class="pd-faq-ans-inner"><div class="pd-faq-ans-lbl">Answer</div><div class="pd-faq-ans-text">Data related to households, waste collection methods, recycling practices, public opinions on cleanliness, sanitation conditions, and overall waste management practices in different union councils of Lahore.</div></div></div>
+      </div>
+
+      <div class="pd-faq-card" id="pdfaq-5">
+        <div class="pd-faq-head" onclick="togglePdFaq(5)">
+          <span class="pd-faq-num">Q6</span>
+          <span class="pd-faq-q">Why is accurate data important in this project?</span>
+          <span class="pd-faq-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+        </div>
+        <div class="pd-faq-ans" id="pdfaq-ans-5"><div class="pd-faq-ans-inner"><div class="pd-faq-ans-lbl">Answer</div><div class="pd-faq-ans-text">Accurate data helps researchers and policymakers make better decisions and improve public services. If the data is wrong, the entire research and its recommendations become unreliable, wasting resources and failing communities.</div></div></div>
+      </div>
+
+      <div class="pd-faq-card" id="pdfaq-6">
+        <div class="pd-faq-head" onclick="togglePdFaq(6)">
+          <span class="pd-faq-num">Q7</span>
+          <span class="pd-faq-q">What tools are used during field surveys?</span>
+          <span class="pd-faq-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+        </div>
+        <div class="pd-faq-ans" id="pdfaq-ans-6"><div class="pd-faq-ans-inner"><div class="pd-faq-ans-lbl">Answer</div><div class="pd-faq-ans-text">Tablets, mobile applications, survey forms, and observation sheets are the main tools used during field surveys. Digital tools help ensure faster and more accurate data entry and submission.</div></div></div>
+      </div>
+
+      <div class="pd-faq-card" id="pdfaq-7">
+        <div class="pd-faq-head" onclick="togglePdFaq(7)">
+          <span class="pd-faq-num">Q8</span>
+          <span class="pd-faq-q">Are field visits required for this project?</span>
+          <span class="pd-faq-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+        </div>
+        <div class="pd-faq-ans" id="pdfaq-ans-7"><div class="pd-faq-ans-inner"><div class="pd-faq-ans-lbl">Answer</div><div class="pd-faq-ans-text">Yes. All field staff members must travel to different union councils and areas of Lahore to conduct surveys and collect data. The project is entirely field-based and requires physical presence in communities.</div></div></div>
+      </div>
+
+      <div class="pd-faq-card" id="pdfaq-8">
+        <div class="pd-faq-head" onclick="togglePdFaq(8)">
+          <span class="pd-faq-num">Q9</span>
+          <span class="pd-faq-q">What qualities are most important for field staff?</span>
+          <span class="pd-faq-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+        </div>
+        <div class="pd-faq-ans" id="pdfaq-ans-8"><div class="pd-faq-ans-inner"><div class="pd-faq-ans-lbl">Answer</div><div class="pd-faq-ans-text">The most important qualities are communication skills, honesty, teamwork, discipline, patience, and responsibility. Field staff represent CERP and LWMC in communities, so professional behaviour is essential at all times.</div></div></div>
+      </div>
+
+      <div class="pd-faq-card" id="pdfaq-9">
+        <div class="pd-faq-head" onclick="togglePdFaq(9)">
+          <span class="pd-faq-num">Q10</span>
+          <span class="pd-faq-q">How should field staff behave with respondents?</span>
+          <span class="pd-faq-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+        </div>
+        <div class="pd-faq-ans" id="pdfaq-ans-9"><div class="pd-faq-ans-inner"><div class="pd-faq-ans-lbl">Answer</div><div class="pd-faq-ans-text">Staff should always behave politely, respectfully, and professionally. They must introduce themselves clearly, explain the survey purpose, respect the respondent's time and privacy, and never pressure anyone to participate.</div></div></div>
+      </div>
+
+    </div><!-- /pd-faq-list -->
+
+  </div>
+</div>
+<!-- ══════════════ END PROJECT DETAILS ══════════════ -->
 
 <div class="footer">
   <div class="footer-left">CERP Interview Prep · 2026</div>
@@ -489,12 +806,153 @@ let opened = new Set();
 function showSection(sec) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.getElementById('sec-' + sec).classList.add('active');
-  document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', (i===0&&sec==='qa')||(i===1&&sec==='mcq')));
+  document.querySelectorAll('.nav-btn').forEach((b, i) => {
+    b.classList.toggle('active',
+      (i===0&&sec==='qa') || (i===1&&sec==='mcq') || (i===2&&sec==='pd'));
+  });
+}
+
+/* Project Details FAQ toggle */
+const pdFaqOpen = new Set();
+function togglePdFaq(idx) {
+  const card = document.getElementById('pdfaq-' + idx);
+  const ans  = document.getElementById('pdfaq-ans-' + idx);
+  const chev = card.querySelector('.pd-faq-chev');
+  if (pdFaqOpen.has(idx)) {
+    ans.style.maxHeight = '0px';
+    card.classList.remove('open');
+    pdFaqOpen.delete(idx);
+  } else {
+    ans.style.maxHeight = (ans.scrollHeight + 20) + 'px';
+    card.classList.add('open');
+    pdFaqOpen.add(idx);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   DATA COLLECTOR — 50 Q&A
+═══════════════════════════════════════════ */
+const dcQs = [
+  {cat:'intro',    q:'Tell us about yourself and why you are applying for the Data Collector role.',a:'My name is Azhar Khan. I have experience in fieldwork and data collection activities. I am detail-oriented, honest, and comfortable interacting with different types of people. I understand the importance of accurate data and I am committed to following all project guidelines professionally.'},
+  {cat:'intro',    q:'What do you know about the role of a Data Collector?',a:'A Data Collector is responsible for gathering accurate information from respondents through interviews, surveys, and observations. The main tasks include recording data correctly, maintaining confidentiality, using digital tools for data entry, and submitting reports to supervisors on time.'},
+  {cat:'project',  q:'What is the CERP SWM project and what is its purpose?',a:'The CERP SWM project is a Solid Waste Management research project conducted by the Centre for Economic Research in Pakistan in collaboration with the Lahore Waste Management Company. Its purpose is to study and improve waste collection, recycling, and sanitation systems in Lahore through accurate field research.'},
+  {cat:'project',  q:'What type of data will you collect in this project?',a:'I will collect data related to household waste practices, recycling habits, sanitation conditions, community opinions about cleanliness, and information about how waste is managed in different union councils of Lahore.'},
+  {cat:'skills',   q:'Why is accuracy important when collecting data?',a:'Accuracy is essential because research findings and policy decisions are based entirely on collected data. If data is incorrect or manipulated, it leads to wrong conclusions, wasted resources, and failed improvements in public services. I always double-check entries before submission.'},
+  {cat:'field',    q:'What tools will you use during data collection in the field?',a:'I will use mobile applications or tablets for digital data entry, paper survey forms as backup, observation sheets, and a pen and field notebook. I will ensure all devices are fully charged and forms are ready before going to the field each day.'},
+  {cat:'field',    q:'How will you introduce yourself to a respondent before starting data collection?',a:'I will greet them respectfully, introduce myself by name, explain that I am from CERP working with LWMC on a waste management research project, describe the purpose of the survey, and assure them that their information is completely confidential and will only be used for research.'},
+  {cat:'skills',   q:'How do you ensure the information you collect is reliable?',a:'I listen carefully, ask clear questions, read each question exactly as written, avoid leading the respondent toward any answer, clarify inconsistencies politely, and verify key responses by asking follow-up questions when something seems unclear.'},
+  {cat:'scenario', q:'What will you do if a respondent gives you contradictory answers during an interview?',a:'I will politely ask clarifying follow-up questions to understand their actual response without suggesting an answer. I will note the inconsistency in the remarks section and report it to my supervisor. I will never change a response to make it appear consistent.'},
+  {cat:'scenario', q:'A respondent refuses to participate in your survey. How do you respond?',a:'I will thank them politely for their time, explain briefly that participation is voluntary and the information is confidential, and if they are still unwilling, I will accept their decision respectfully. I will document the refusal properly and inform my supervisor.'},
+  {cat:'skills',   q:'What is informed consent and why is it important in data collection?',a:'Informed consent means the respondent agrees to participate after fully understanding what the survey is about and knowing they can refuse. It is important because it respects the respondent\'s rights, builds trust, and ensures the data is collected ethically and legally.'},
+  {cat:'field',    q:'How do you maintain confidentiality of respondent data?',a:'I never share respondent names or personal details with anyone outside the project team. I keep forms and devices secure at all times, do not discuss individual responses publicly, and follow all data privacy guidelines provided during training.'},
+  {cat:'scenario', q:'Your data entry device stops working in the middle of a field visit. What do you do?',a:'I will switch to paper forms immediately, document all remaining responses manually, inform my supervisor about the technical issue, and transfer the paper data properly when the device is repaired or replaced. I will not skip any responses or guess.'},
+  {cat:'skills',   q:'How do you handle a situation where you are not sure how to answer a respondent\'s question?',a:'I honestly tell the respondent that I am not certain and that I will check with my supervisor and follow up if needed. I never guess or give misleading information, as this could damage trust in the project and CERP\'s reputation.'},
+  {cat:'intro',    q:'What are your strongest qualities for this Data Collector role?',a:'My strongest qualities are attention to detail, patience, honesty, and the ability to communicate clearly with people from all backgrounds. I am disciplined, punctual, and committed to completing my assigned tasks accurately and on time every day.'},
+  {cat:'field',    q:'Are you comfortable traveling to different union councils across Lahore for fieldwork?',a:'Yes, I am fully comfortable traveling to any area in Lahore as required by the project schedule. I understand that fieldwork is mobile by nature and I am prepared to adjust my daily travel based on assigned areas and targets.'},
+  {cat:'scenario', q:'You notice that the data you previously recorded has an error. What do you do?',a:'I will correct it immediately using the proper method — crossing out with one line and initialing on paper forms, or editing on the digital form. I will inform my supervisor about the correction so the record is transparent and accurate.'},
+  {cat:'skills',   q:'How do you manage your time effectively when you have multiple respondents to visit in a day?',a:'I plan my route geographically before starting fieldwork to minimize travel time. I set estimated time per interview, track my progress throughout the day, and communicate with my supervisor early if something is causing delays so adjustments can be made.'},
+  {cat:'field',    q:'How will you behave professionally when visiting households for data collection?',a:'I will dress neatly and modestly, arrive on time, introduce myself clearly and politely, use a calm and respectful tone throughout, avoid personal opinions, not pressure anyone to answer, and thank the respondent for their time at the end of every interview.'},
+  {cat:'scenario', q:'What will you do if a respondent becomes hostile or aggressive during an interview?',a:'I will stay calm, speak politely, and try to de-escalate the situation without arguing or matching their tone. If the situation becomes unsafe, I will leave respectfully and report the incident to my supervisor with full details for follow-up.'},
+  {cat:'project',  q:'Who are the typical respondents you will interview in this CERP project?',a:'The typical respondents include household members from different union councils of Lahore, waste collection workers, informal recycling workers known as kabari workers, and community members who can provide information about local waste management practices.'},
+  {cat:'skills',   q:'What does research ethics mean for a Data Collector?',a:'Research ethics means being completely honest in data recording, respecting respondents\' privacy and dignity, never fabricating or altering responses, obtaining proper informed consent, and following all CERP project guidelines. Ethical data collection is the foundation of trustworthy research.'},
+  {cat:'scenario', q:'A household you need to visit is consistently locked across three attempts. What do you report?',a:'After making at least two to three visit attempts at different times of day, I will document each attempt with date, time, and address. I will then report the household as non-contactable to my supervisor with full documentation for a decision on how to proceed.'},
+  {cat:'skills',   q:'How do you record data for a respondent who cannot read or write?',a:'I read each question aloud clearly and in simple language, listen carefully to their verbal response, record their answer accurately myself, and confirm the response back to them before moving to the next question to ensure I captured it correctly.'},
+  {cat:'field',    q:'What is the importance of submitting your completed data forms daily?',a:'Daily submission ensures that data is reviewed and quality-checked in a timely manner, problems are caught early, the project stays on schedule, and no data is lost due to device failure or other unforeseen issues. Consistent submission is a key professional responsibility.'},
+  {cat:'scenario', q:'You are collecting data and realize a colleague nearby is fabricating responses. What do you do?',a:'This is a serious ethics violation. I will privately speak to the colleague first and make it clear this is unacceptable. If it continues, I will report it directly to my supervisor. The integrity of the entire research depends on every team member recording data honestly.'},
+  {cat:'project',  q:'Why is understanding the waste management context important for a Data Collector in this project?',a:'Understanding the project context helps me ask questions more naturally, understand why respondents may be hesitant, recognize relevant information volunteered by respondents, and explain the purpose confidently. A Data Collector who understands the project collects better and more contextual data.'},
+  {cat:'skills',   q:'How do you handle a language barrier when a respondent does not speak Urdu well?',a:'I will try to communicate using simple and clear language in Urdu or Punjabi. If the barrier is too significant for a reliable interview, I will document it and inform my supervisor so a suitable team member can be assigned to that household.'},
+  {cat:'scenario', q:'Your supervisor gives you a new area to cover in addition to your existing assignment. How do you respond?',a:'I will acknowledge the new assignment, assess whether both can be completed in the available time, and immediately communicate with my supervisor if the combined workload is not feasible. I will prioritize based on supervisor guidance and document my progress in both areas.'},
+  {cat:'skills',   q:'What does a fully completed data collection form look like?',a:'Every question has a response, there are no unexplained blank fields, answers are consistent and logical, names and dates are correctly recorded, remarks are written for any unusual responses, and the data collector\'s ID and submission date are clearly marked.'},
+  {cat:'intro',    q:'Why do you want to work on the CERP SWM project specifically?',a:'I want to contribute to research that directly improves public services in Lahore. This project combines fieldwork, community interaction, and meaningful data work — all areas I enjoy. I am also interested in gaining more experience with research-based data collection at a professional level.'},
+  {cat:'field',    q:'What will you carry with you on every field day?',a:'I will carry my official ID card, project introduction letter, charged mobile device or survey forms, pen, field notebook, supervisor contact number, and any area maps or assignment lists provided during briefing. Being prepared before leaving reduces problems in the field.'},
+  {cat:'scenario', q:'Halfway through an interview, the respondent says they want to stop. What do you do?',a:'I will immediately stop the interview respectfully, thank the respondent for their time, and not include any partial data in my submission. Participation is always voluntary. I will document the withdrawal and report it to my supervisor for proper recording.'},
+  {cat:'skills',   q:'How do you stay focused and motivated during long field days with many respondents?',a:'I remind myself of the importance of the research and its real impact on public services. I organize my day into manageable goals, take short structured breaks, stay hydrated, and maintain a positive professional mindset. Good preparation before the day also reduces stress significantly.'},
+  {cat:'project',  q:'What are Union Councils and why do they matter in this project?',a:'Union Councils are the smallest administrative divisions in Lahore. This project surveys multiple union councils to ensure the data represents different types of communities across the city, giving researchers a complete and accurate picture of waste management practices in Lahore.'},
+  {cat:'scenario', q:'A community member asks to see the survey questions before agreeing to participate. How do you respond?',a:'I will openly share the survey with them if there is no restriction against it, explain that the questions are about their waste management practices, and assure them the information is only used for research. Transparency builds trust and improves participation.'},
+  {cat:'skills',   q:'What is observation-based data collection and how does it differ from interviews?',a:'Observation-based data collection means recording what you directly see — such as the condition of waste collection points, cleanliness of streets, or waste disposal behaviour — without asking questions. Interviews rely on what respondents tell you. Both complement each other in research.'},
+  {cat:'field',    q:'How do you prepare for a field day the night before?',a:'I review my assignment list and target area, check that my device is fully charged and the survey app is working, ensure I have backup paper forms, confirm my supervisor\'s contact number, review any training notes for the survey questions, and plan my route to reduce travel time.'},
+  {cat:'intro',    q:'Are you available to attend the full 3 to 5 day training before the project begins?',a:'Yes, I am fully committed and available for all training days. I understand that training is essential for understanding the survey tools, project guidelines, quality standards, and ethical responsibilities before going into the field.'},
+  {cat:'scenario', q:'You complete your daily target early. What do you do with the remaining time?',a:'I will inform my supervisor of my completion, offer to assist with any pending tasks such as supporting a colleague in a difficult area, review my submitted forms for quality, or prepare materials for the next day. I do not leave the field without supervisor permission.'},
+  {cat:'skills',   q:'How important is punctuality for a Data Collector?',a:'Punctuality is extremely important. Respondents are more cooperative when visited at agreed or reasonable times. Late arrivals reduce productive fieldwork time, disrupt team coordination, and affect daily survey targets. Being on time reflects professionalism and respect for the project and the respondents.'},
+  {cat:'scenario', q:'You are told by a community leader that you need their permission before interviewing households. What do you do?',a:'I will explain politely that we are an independent research team and that respondent participation is voluntary. I will inform my supervisor immediately so they can manage the community relationship properly. I will not let community pressure compromise the independence of the data.'},
+  {cat:'skills',   q:'What is the difference between a data collection form and an observation sheet?',a:'A data collection form is used to record answers from respondents during structured interviews or surveys. An observation sheet is used to record what the researcher directly sees in the field — such as the state of waste collection points, cleanliness levels, or disposal behaviour — without interviewing anyone.'},
+  {cat:'project',  q:'What is the role of LWMC in this research project?',a:'LWMC, the Lahore Waste Management Company, is the government partner for this project. The research aims to provide LWMC and policymakers with evidence-based findings about waste management problems and solutions so that they can improve formal waste services in Lahore.'},
+  {cat:'intro',    q:'How do you handle rejection or repeated refusals during a field day?',a:'I remain professional and do not take refusals personally. Each refusal is documented properly and reported to the supervisor. I move to the next assignment and maintain a positive attitude throughout the day. Refusals are a normal and expected part of fieldwork.'},
+  {cat:'skills',   q:'Why is it important to follow the survey script exactly as written?',a:'Following the script ensures every respondent receives the same questions in the same way, which makes the data comparable and scientifically valid. Changing the wording, even slightly, can lead to different answers and introduce bias into the research results.'},
+  {cat:'scenario', q:'You arrive at a field location and the address does not match any household. What do you do?',a:'I will document the discrepancy clearly in my field notes with the location, time, and the exact issue. I will contact my supervisor for guidance. I will not skip the entry without documentation or guess which household was intended.'},
+  {cat:'skills',   q:'How do you verify that the information a respondent gives you is accurate?',a:'I ask follow-up questions to check for internal consistency, compare responses against other known information in the survey, look for logical connections between answers, and note anything that seems unusual in the remarks for supervisor review. I never alter responses to force consistency.'},
+  {cat:'intro',    q:'What will you do in your first week as a Data Collector on this project?',a:'I will attend all training sessions fully and take notes, ask questions about any unclear survey procedures, get familiar with my assigned areas by reviewing maps, practice the survey app on a test device, and build a comfortable working relationship with my supervisor and team members.'},
+  {cat:'intro',    q:'Why should CERP hire you as a Data Collector?',a:'I am honest, detail-oriented, disciplined, and committed to delivering accurate data. I have good communication skills, understand the importance of research ethics, and am fully available and motivated for this project. I will represent CERP professionally in every household I visit and take my data collection responsibilities seriously.'}
+];
+
+/* ═══════════════════════════════════════════
+   FIELD ASSISTANT — 50 Q&A
+═══════════════════════════════════════════ */
+const faQs = [
+  {cat:'intro',    q:'Tell us about yourself and why you are applying for the Field Assistant role.',a:'My name is Azhar Khan. I have experience supporting field teams in data collection and logistical coordination. I am organized, cooperative, and comfortable working under pressure. I understand that a Field Assistant plays a critical support role that keeps the entire team running smoothly.'},
+  {cat:'intro',    q:'What do you understand about the role of a Field Assistant?',a:'A Field Assistant supports supervisors and enumerators in field activities by managing logistics, arranging survey materials, helping with documentation, coordinating transportation, and assisting respondents to understand survey procedures. The role is about making sure the field team can do their work efficiently.'},
+  {cat:'project',  q:'What is the CERP SWM project and why is it important?',a:'The CERP SWM (Solid Waste Management) project is a research initiative by CERP in partnership with LWMC. It studies waste collection, recycling, and sanitation practices in Lahore. The findings will help improve public cleanliness and waste management policies across the city.'},
+  {cat:'skills',   q:'What organizational skills do you bring to this role?',a:'I am good at planning, prioritizing tasks, keeping records, and ensuring materials and equipment are ready before they are needed. I create checklists, track schedules, and follow up on pending tasks so that nothing is delayed or forgotten during fieldwork.'},
+  {cat:'field',    q:'How would you prepare survey materials and equipment before a field day?',a:'The evening or morning before, I will check that all survey forms or devices are ready and accounted for, batteries are charged, printed materials are organized by assignment area, and any required ID cards or letters are present for each team member. I will also confirm transportation arrangements.'},
+  {cat:'skills',   q:'How do you manage attendance and daily schedules for a field team?',a:'I maintain an attendance register, confirm with each team member about their assigned area and timing, note any absences and inform the supervisor immediately, and help adjust assignments if someone is unavailable so field targets are still met.'},
+  {cat:'scenario', q:'One enumerator calls in sick on the morning of a field day. As a Field Assistant, what do you do?',a:'I will immediately inform the supervisor, update the attendance record, check if any of their assigned areas can be redistributed among available team members, and ensure their survey materials are reallocated. I will also update the day\'s schedule accordingly.'},
+  {cat:'field',    q:'How do you coordinate transportation for field teams?',a:'I confirm the field areas the day before, arrange vehicles or communicate transport routes to team members, share pick-up times and locations, and follow up on the morning of fieldwork to ensure everyone reaches their assigned area on time. I also plan for backup transport if needed.'},
+  {cat:'skills',   q:'How do you support data organization and documentation in the field?',a:'I collect completed forms from enumerators, check that each form has the correct identifying information, organize them by area or team member, maintain a log of submitted forms, and hand them over to the supervisor for quality review. I ensure nothing is misplaced or lost.'},
+  {cat:'scenario', q:'A batch of survey forms goes missing before submission. What do you do?',a:'I will immediately inform the supervisor, retrace the steps of where the forms were last seen, check with all team members who handled them, and document the loss fully. If the forms cannot be found, I will report the affected surveys so re-collection can be arranged.'},
+  {cat:'skills',   q:'How do you help respondents understand survey procedures?',a:'I use simple and clear language to explain what the survey is about, why it is being done, and that participation is voluntary and confidential. I answer their basic questions patiently and refer more detailed questions to the enumerator or supervisor. I make respondents feel comfortable before the interview begins.'},
+  {cat:'field',    q:'How do you ensure that survey devices and forms are properly maintained?',a:'I check devices for battery levels, storage capacity, and app functionality at the start and end of each day. I keep forms in organized folders, away from moisture or damage. I report any technical problems to the supervisor immediately and maintain an equipment log.'},
+  {cat:'project',  q:'Who does the Field Assistant typically work alongside in the CERP project?',a:'The Field Assistant works closely with the Field Supervisor, Enumerators, and Data Collectors. The role is a support function that helps all these positions operate more effectively by handling logistical, administrative, and coordination tasks that would otherwise slow down data collection.'},
+  {cat:'scenario', q:'You realize that some enumerators have not been given the correct survey forms for their assigned area. What do you do?',a:'I will immediately identify which enumerators have the wrong forms, retrieve the correct forms and distribute them as quickly as possible, and inform the supervisor about the error and how it was resolved. I will review my material distribution checklist to prevent this from happening again.'},
+  {cat:'skills',   q:'How do you work effectively under pressure when there are multiple urgent tasks?',a:'I stay calm and prioritize tasks based on urgency and impact on fieldwork. I communicate clearly with the supervisor about what is being handled and what needs additional support. I focus on completing one task properly at a time rather than rushing multiple tasks with poor results.'},
+  {cat:'intro',    q:'What makes you suitable for the Field Assistant position?',a:'I am organized, flexible, reliable, and a strong team player. I understand that the success of fieldwork depends on strong logistical support, and I take that responsibility seriously. I am comfortable with both administrative tasks and hands-on field coordination.'},
+  {cat:'skills',   q:'How do you maintain records of daily field activities?',a:'I keep a daily field log that includes which areas were covered, how many surveys were submitted, any attendance issues, equipment problems, and any other notable events. This log is reviewed by the supervisor and helps the project management team track overall progress.'},
+  {cat:'scenario', q:'The supervisor is unavailable and a team member comes to you with an urgent field problem. What do you do?',a:'I will listen carefully to the problem, assess whether it is something I can resolve within my role — such as a materials or logistics issue — and handle it if so. If it requires supervisor decision-making authority, I will contact the supervisor by phone immediately and keep the team member informed.'},
+  {cat:'field',    q:'How do you assist in monitoring field operations?',a:'When required by the supervisor, I visit field areas to check that enumerators are in their assigned locations, observe whether survey procedures are being followed, note any issues such as access problems or respondent difficulties, and report back to the supervisor with a summary of my observations.'},
+  {cat:'skills',   q:'What record-keeping skills are essential for a Field Assistant?',a:'Essential record-keeping skills include maintaining accurate attendance logs, equipment inventories, form submission records, daily field activity summaries, and incident reports. Records must be clear, organized, and updated in real time so supervisors and managers can rely on them for decision-making.'},
+  {cat:'project',  q:'What are the main field activities you will support in the CERP SWM project?',a:'I will support household surveys, community interviews, waste collection point observations, team logistics, data form organization, device management, transportation coordination, scheduling, and daily reporting. My role is to ensure the field team has everything they need to collect accurate data efficiently.'},
+  {cat:'scenario', q:'You are responsible for distributing survey forms and you realize there are not enough for all team members. What do you do?',a:'I will immediately count exactly how many forms are available and how many are needed, inform the supervisor, and find the quickest solution — whether that is printing more forms, redistributing priority areas, or using digital forms as a substitute. I will document the shortage and how it was handled.'},
+  {cat:'skills',   q:'How do you communicate effectively with enumerators and supervisors?',a:'I communicate clearly, in simple language, and confirm understanding before ending a conversation. I am available throughout the day for team queries, respond quickly to supervisor instructions, and provide brief summaries of any issues or changes so the team always has current information.'},
+  {cat:'intro',    q:'Are you comfortable working in a mixed-gender team environment?',a:'Yes, I am fully comfortable and professional in mixed-gender work environments. I respect all team members equally, maintain appropriate conduct at all times, and focus on supporting the team\'s shared goals regardless of gender or background.'},
+  {cat:'field',    q:'How do you ensure that transportation arrangements do not delay fieldwork?',a:'I confirm transportation one day in advance, send reminders to drivers or team members on the morning of fieldwork, build in a buffer time before the scheduled departure, and have backup contact numbers for alternative transport in case of last-minute issues.'},
+  {cat:'scenario', q:'An enumerator reports that their assigned area is inaccessible due to road work. What do you do?',a:'I will inform the supervisor immediately and provide the enumerator with the closest alternative route or a temporary reassignment if available. I will document the access issue so management can adjust the field plan and reschedule the affected area.'},
+  {cat:'skills',   q:'How do you handle administrative tasks like preparing attendance sheets and daily logs?',a:'I prepare them in advance using standard templates, fill them in accurately and on time each day, double-check entries for errors, and submit them to the supervisor by the agreed time. I keep both physical and digital copies where possible to avoid data loss.'},
+  {cat:'project',  q:'Why is coordination between Field Assistants and Field Supervisors important?',a:'The Field Supervisor makes decisions about daily operations and quality, while the Field Assistant executes the logistical and administrative tasks that support those decisions. Poor coordination between them leads to delays, missing materials, and team confusion. Close coordination is what keeps the whole field operation running smoothly.'},
+  {cat:'scenario', q:'Two team members ask you for the same piece of equipment at the same time. How do you resolve it?',a:'I will check the priority of each task with the supervisor, allocate the equipment to the most urgent need first, and arrange an alternative solution for the second team member — such as a backup item or a revised schedule. I will communicate the resolution clearly to both parties.'},
+  {cat:'skills',   q:'What does "administrative support" mean in a field research context?',a:'Administrative support means handling all the non-survey tasks that keep the project running — such as preparing and distributing forms, managing attendance, tracking equipment, organizing submitted data, coordinating logistics, writing field logs, and assisting with any scheduling or communication needs of the team.'},
+  {cat:'intro',    q:'What is your experience with basic computer or mobile tasks?',a:'I am comfortable using mobile devices and basic computer applications for tasks such as maintaining attendance records, preparing simple logs, organizing digital files, and communicating via messaging apps. I can learn new project-specific software quickly with appropriate training.'},
+  {cat:'scenario', q:'The field team arrives at a location and realizes they forgot the survey forms at the office. What do you do?',a:'I will take immediate responsibility if the error was in my preparation, arrange for the forms to be delivered to the field as quickly as possible, and in the meantime ask team members to use backup digital forms if available. I will ensure this does not happen again by double-checking materials every morning.'},
+  {cat:'skills',   q:'How do you handle a situation where a team member is not following the daily schedule?',a:'I will speak to the team member politely and remind them of the schedule and their responsibilities. If the behaviour is persistent or affecting fieldwork, I will inform the supervisor with factual details. I maintain a supportive tone but understand that schedule compliance is essential for meeting project targets.'},
+  {cat:'field',    q:'How do you support the field team at the end of each field day?',a:'At the end of the day I collect all completed survey forms, check they are properly labelled and organized, note any missing or incomplete forms in the daily log, ensure devices are returned and charging, update the attendance and activity record, and submit the daily report to the supervisor.'},
+  {cat:'project',  q:'What challenges do you expect in supporting fieldwork across different union councils?',a:'Challenges may include transportation delays, varying road conditions, teams arriving in unfamiliar areas, materials being insufficient for larger than expected areas, and communication difficulties. I plan ahead by confirming logistics the day before and always having backup materials and contact numbers readily available.'},
+  {cat:'skills',   q:'How do you stay flexible when field plans change unexpectedly?',a:'I accept change as a normal part of fieldwork and adjust quickly without frustration. When plans change, I assess the new requirements, communicate the changes clearly to all affected team members, update all records, and ensure the supervisor is fully informed about what has changed and why.'},
+  {cat:'scenario', q:'You notice that a survey device being used by an enumerator has very low battery and they are far from a charging point. What do you do?',a:'I will immediately check if I have a portable charger or spare device available and provide it to the enumerator. If not, I will inform the supervisor so they can adjust that enumerator\'s schedule. I will add battery monitoring to my daily equipment checklist going forward.'},
+  {cat:'intro',    q:'Why is the Field Assistant role important to the success of a research project?',a:'The Field Assistant is the logistical backbone of the field team. Without proper materials, transportation, documentation, and support, even the best enumerators and supervisors cannot work effectively. A reliable Field Assistant prevents delays, reduces errors, and keeps the whole operation on track.'},
+  {cat:'skills',   q:'How do you prioritize tasks when everything seems urgent at the same time?',a:'I quickly assess which tasks directly impact fieldwork operations — such as missing materials or transportation failures — and address those first. I communicate my prioritization clearly to the supervisor so they can reallocate resources if needed. I stay calm and methodical rather than reactive.'},
+  {cat:'scenario', q:'A team member complains that the field area assigned to them is too large to complete in one day. What do you do?',a:'I will document the concern and immediately bring it to the supervisor\'s attention with the specific area details. The supervisor can then decide whether to reduce the assignment, extend the timeline, or provide additional support. I will also review the assignment plan to see if any adjustments can be made.'},
+  {cat:'field',    q:'How do you support enumerators who are new to fieldwork?',a:'I make sure they have all their materials ready, accompany them to their first area if possible, explain practical logistics like transportation and form submission procedures, check in with them during the day, and encourage them to ask questions freely. Support from a Field Assistant makes a big difference for new team members.'},
+  {cat:'skills',   q:'How do you ensure problem-solving does not slow down field operations?',a:'I try to anticipate common problems before they happen — such as equipment failures, transportation issues, or material shortages — by preparing backup plans. When a problem does arise, I act quickly and decisively, inform the supervisor, and resolve it without disrupting the team\'s momentum.'},
+  {cat:'intro',    q:'Are you available for the full project duration starting 8 June 2026?',a:'Yes, I am fully available and committed to the entire project duration. I understand that a Field Assistant needs to be consistently present to provide reliable support to the team, and I will ensure my availability from the first day of training through the end of the project.'},
+  {cat:'project',  q:'How does a Field Assistant contribute to data quality in a research project?',a:'While the Field Assistant does not collect data directly, they contribute to quality by ensuring enumerators have the correct forms and devices, tracking form submissions to prevent loss, flagging any observed issues in the field to the supervisor, and keeping operations organized so enumerators can focus fully on accurate data collection.'},
+  {cat:'scenario', q:'You are asked to monitor field operations in an area and you observe an enumerator skipping questions. What do you do?',a:'I will note the specific observation — which enumerator, which area, and what I observed — and report it to the Field Supervisor immediately and accurately. It is not my role to confront the enumerator directly about data quality issues, but I have a responsibility to report what I observe to the appropriate person.'},
+  {cat:'skills',   q:'What does a Field Assistant do when field conditions are difficult, such as extreme heat or difficult access?',a:'I adjust logistics accordingly — ensure team members have water and rest points scheduled, identify easier access routes in advance, communicate challenges to the supervisor, and help reschedule affected areas if necessary. Team welfare and field safety are part of my support responsibilities.'},
+  {cat:'intro',    q:'How do you build a good working relationship with the rest of the field team?',a:'I am respectful, cooperative, and approachable. I communicate openly, follow through on commitments, support my colleagues when they face difficulties, and maintain a positive attitude even on difficult days. Trust and reliability are the foundation of a strong team relationship.'},
+  {cat:'scenario', q:'At the end of the day, you realize two form sets were submitted with incorrect area labels. What do you do?',a:'I will immediately flag the error, identify which forms were mislabelled, correct the labels if the forms are still accessible, and inform the supervisor with full details. I will document the error and its correction, and review my form-labelling process to prevent similar mistakes.'},
+  {cat:'skills',   q:'Why is a cooperative attitude important for a Field Assistant?',a:'A Field Assistant interacts with the entire team — supervisors, enumerators, data collectors, and sometimes community members. A cooperative attitude ensures smooth communication, builds team morale, makes problem-solving easier, and creates an environment where everyone works towards the shared project goal together.'},
+  {cat:'intro',    q:'Why should CERP hire you as a Field Assistant for this project?',a:'I am organized, dependable, cooperative, and experienced in supporting field operations. I take logistical responsibilities seriously and understand that my role directly affects the team\'s ability to collect accurate data. I am committed to being a reliable support to the entire field team throughout the project.'}
+];
+
+function getQs(r) {
+  if (r==='enum') return enumQs;
+  if (r==='sup')  return supQs;
+  if (r==='dc')   return dcQs;
+  if (r==='fa')   return faQs;
+  return enumQs;
 }
 
 function switchRole(r) {
   role = r;
-  document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', (i===0&&r==='enum')||(i===1&&r==='sup')));
+  const roleOrder = ['enum','sup','dc','fa'];
+  document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', roleOrder[i]===r));
   currentCat = 'all';
   document.querySelectorAll('.filter-btn').forEach((b, i) => b.classList.toggle('active', i===0));
   document.getElementById('search-box').value = '';
@@ -531,7 +989,7 @@ function toggleQ(id) {
 }
 
 function updateStats() {
-  const qs = role === 'enum' ? enumQs : supQs;
+  const qs = getQs(role);
   const done = opened.size;
   const pct = Math.round((done / qs.length) * 100);
   document.getElementById('st-total').textContent = qs.length;
@@ -541,7 +999,7 @@ function updateStats() {
 }
 
 function render() {
-  const qs = role === 'enum' ? enumQs : supQs;
+  const qs = getQs(role);
   const search = document.getElementById('search-box').value.toLowerCase();
   const filtered = qs.filter(q => {
     return (currentCat === 'all' || q.cat === currentCat) &&
@@ -577,10 +1035,130 @@ function render() {
 }
 
 /* ═══════════════════════════════════════════
-   MCQ LOGIC
+   MCQ DATA — DATA COLLECTOR (50)
+═══════════════════════════════════════════ */
+const dcMcqs = [
+  {q:'What is the primary responsibility of a Data Collector?',opts:['Managing the field team budget','Gathering accurate information from respondents through surveys and interviews','Writing the final research report','Supervising enumerators in the field'],ans:1},
+  {q:'What does CERP stand for?',opts:['Centre for Educational Reform in Punjab','Centre for Economic Research in Pakistan','Commission for Environmental Research and Policy','Council for Economic Research and Planning'],ans:1},
+  {q:'What does LWMC stand for?',opts:['Lahore Water Management Company','Lahore Works and Maintenance Corporation','Lahore Waste Management Company','Lahore Welfare and Municipal Committee'],ans:2},
+  {q:'Which project is this Data Collector role associated with?',opts:['Urban transport research in Karachi','Solid Waste Management research in Lahore','School enrolment study in Islamabad','Health survey in Peshawar'],ans:1},
+  {q:'What does "informed consent" mean in data collection?',opts:['The supervisor approves the data before submission','The respondent voluntarily agrees to participate after understanding the survey purpose','The government gives written permission for fieldwork','The team leader signs off on each interview'],ans:1},
+  {q:'Which of the following is a correct tool used by a Data Collector in the field?',opts:['Laptop with internet connection only','Mobile application or tablet with survey software','Camera and video recorder','Printed newspaper questionnaire'],ans:1},
+  {q:'What should a Data Collector do if a respondent refuses to participate?',opts:['Pressure them politely until they agree','Record their name and report them to authorities','Thank them respectfully, document the refusal, and inform the supervisor','Skip the household without any record'],ans:2},
+  {q:'What is research ethics for a Data Collector?',opts:['Completing surveys as fast as possible','Recording data honestly, respecting privacy, obtaining consent, and never fabricating responses','Getting the highest number of surveys done per day','Choosing which questions to ask based on personal judgment'],ans:1},
+  {q:'How should a Data Collector correct a mistake on a paper survey form?',opts:['Use correction fluid to erase it completely','Tear the page and start fresh','Cross out with one line, initial it, and write the correct response','Ask the respondent to correct it themselves'],ans:2},
+  {q:'What is the importance of submitting completed forms daily?',opts:['To get paid faster','So the supervisor can review quality early, catch problems, and prevent data loss','To prove attendance','To reduce the number of forms carried in the field'],ans:1},
+  {q:'If a respondent gives inconsistent answers during an interview, a Data Collector should:',opts:['Change the answer to something logical','Submit the form as-is and hope no one notices','Ask polite clarifying follow-up questions and note the inconsistency in remarks','End the interview immediately'],ans:2},
+  {q:'What does maintaining respondent confidentiality mean?',opts:['Never telling the supervisor anything about the interview','Not sharing personal respondent information with anyone outside the project team','Keeping the survey questions secret from respondents','Submitting anonymous forms without any ID codes'],ans:1},
+  {q:'If a Data Collector\'s device runs out of battery mid-interview, they should:',opts:['Guess the remaining responses from memory','End the interview and go home','Switch to paper backup forms and inform the supervisor','Ask the respondent to wait until the device charges'],ans:2},
+  {q:'Who are the typical respondents in the CERP SWM project?',opts:['Only LWMC government staff','Household members, waste collection workers, and informal recyclers across Lahore','Only wealthy households in central Lahore','School teachers and principals'],ans:1},
+  {q:'Why should a Data Collector follow the survey script exactly as written?',opts:['To impress the supervisor with memorisation','To ensure every respondent gets the same questions so data is comparable and unbiased','To complete surveys faster by skipping unnecessary words','To reduce the time spent per interview'],ans:1},
+  {q:'What should a Data Collector do when they are unsure how to answer a respondent\'s question about the project?',opts:['Guess an answer confidently','Tell the respondent the project is confidential and refuse to answer','Honestly say they are not sure and will check with their supervisor','Change the subject and continue the survey'],ans:2},
+  {q:'What is back-checking in research fieldwork?',opts:['Reviewing your own notes at the end of each day','Re-visiting a sample of respondents to verify the accuracy of previously collected data','Checking survey forms for spelling errors only','A daily briefing with the supervisor before fieldwork'],ans:1},
+  {q:'How should a Data Collector record data for a respondent who cannot read or write?',opts:['Skip that household and find a literate respondent','Ask a family member to fill the form instead','Read questions aloud, listen to verbal responses, and record the answers accurately themselves','Hand the form to the respondent and wait for them to complete it'],ans:2},
+  {q:'What is the correct action if a household is locked across three separate visit attempts?',opts:['Mark it as completed to avoid a gap in the data','Force entry and conduct the interview','Record each attempt with date and time, then report the household as non-contactable to the supervisor','Stop fieldwork in that area permanently'],ans:2},
+  {q:'What does SWM stand for in the CERP SWM Project?',opts:['Social Welfare Management','Solid Waste Management','Survey Work Management','Sanitation and Water Monitoring'],ans:1},
+  {q:'What is the main difference between interview-based and observation-based data collection?',opts:['There is no difference — both mean the same thing','Interviews collect spoken responses from respondents; observations record what the researcher directly sees in the field','Observations are done only in the office; interviews are done in the field','Interviews require a supervisor present; observations can be done alone'],ans:1},
+  {q:'A community leader tries to tell a Data Collector what answers to record. What should the Data Collector do?',opts:['Follow the community leader\'s instructions to maintain local cooperation','Politely refuse, explain that responses must come directly from respondents, and report the interaction to the supervisor','Accept some suggestions to keep the community leader happy','Stop fieldwork in that area and wait for new instructions'],ans:1},
+  {q:'How does a Data Collector verify that the data they collected is accurate?',opts:['By comparing it to data from other projects','By asking follow-up questions, checking internal consistency, and noting unusual responses for supervisor review','By submitting all forms and waiting for management feedback','By only recording responses that match expected answers'],ans:1},
+  {q:'Why is punctuality important for a Data Collector on a field day?',opts:['Late arrivals do not matter as long as targets are eventually met','Punctuality reflects professionalism, keeps team operations smooth, and ensures daily targets can be completed on time','Being on time is optional in fieldwork','It is only important for supervisors, not data collectors'],ans:1},
+  {q:'What should a Data Collector carry on every field day?',opts:['Only a mobile phone','ID card, project letter, charged device or survey forms, pen, field notebook, and supervisor contact','Just the survey forms','A laptop and portable printer'],ans:1},
+  {q:'If a household withdraws consent halfway through an interview, the Data Collector should:',opts:['Quickly finish the remaining questions before they change their mind','Submit the partial data collected so far','Stop immediately, not submit partial data, and document the withdrawal for the supervisor','Ask the respondent to at least answer five more questions before stopping'],ans:2},
+  {q:'What is the role of LWMC in this research project?',opts:['LWMC directly employs all Data Collectors','LWMC is the government partner whose waste management operations are being researched','LWMC pays the salaries of the research team','LWMC designs the survey questionnaire'],ans:1},
+  {q:'How should a Data Collector handle a language barrier with a respondent?',opts:['Guess the responses and record something plausible','Use simple Urdu or Punjabi and if still unable to communicate effectively, inform the supervisor for reassignment','Skip the household without any record','Ask a bystander to translate without checking with the supervisor'],ans:1},
+  {q:'What is the difference between a data collection form and an observation sheet?',opts:['They are the same — both record interview responses','A data collection form records interview responses; an observation sheet records what the researcher directly sees in the environment','Observation sheets are only used by supervisors','Data collection forms are digital only; observation sheets are always paper'],ans:1},
+  {q:'Why is following up on missed visits important in data collection?',opts:['To get extra pay for additional visits','To recover missed data, reduce gaps in the dataset, and maintain the quality of research findings','To prove to the supervisor that targets were attempted','Follow-up is optional if daily targets are met'],ans:1},
+  {q:'What should a Data Collector do if they observe a colleague fabricating survey responses?',opts:['Ignore it — it is not their responsibility','Join in to save time','Speak to the colleague privately first, then report it to the supervisor if it continues','Report it to the media'],ans:2},
+  {q:'Which of the following is NOT a responsibility of a Data Collector?',opts:['Conducting interviews with respondents','Recording information accurately','Supervising and managing other field staff','Maintaining confidentiality of respondents'],ans:2},
+  {q:'What does "attention to detail" mean in the context of data collection?',opts:['Spending extra time writing long survey notes','Carefully checking each response for completeness, accuracy, and consistency before submitting','Reviewing other team members\' work without permission','Recording only the details the supervisor will check'],ans:1},
+  {q:'If a Data Collector finishes their daily target early, what should they do?',opts:['Leave the field immediately','Inform the supervisor and offer to assist with pending tasks or review submitted forms for quality','Start on tomorrow\'s assignment without supervisor approval','Take an extended break'],ans:1},
+  {q:'What is the purpose of the remarks section on a survey form?',opts:['A place to write personal opinions about respondents','To record unusual responses, inconsistencies, or any relevant context that does not fit standard answer fields','To list complaints about the survey process','To note the enumerator\'s personal evaluation of the respondent'],ans:1},
+  {q:'What is the smallest administrative unit in Lahore where field surveys are conducted?',opts:['District','Tehsil','Union Council','Neighbourhood'],ans:2},
+  {q:'How should a Data Collector prepare the night before a field day?',opts:['No preparation is needed — just arrive on time','Review the assignment, check device charge, confirm backup forms, plan the route, and review supervisor instructions','Prepare by studying historical data from previous surveys','Submit the next day\'s survey forms in advance'],ans:1},
+  {q:'What is the role of Union Councils in the context of this project?',opts:['Union Councils manage the project budget','They are the administrative units where field surveys are conducted to capture diverse urban waste management data','Union Councils hire and pay the Data Collectors','They are the organizations that analyze the collected data'],ans:1},
+  {q:'Which of the following best describes what CERP does?',opts:['It builds waste collection vehicles for LWMC','It conducts research, surveys, and analysis to improve public policy and government services in Pakistan','It directly manages garbage collection in Lahore','It trains LWMC government employees'],ans:1},
+  {q:'What should a Data Collector do if a community leader tries to block access to households?',opts:['Agree and skip the entire area','Attempt to negotiate independently with the community leader','Immediately report the situation to the supervisor and follow their guidance','Leave the area and mark all households as completed'],ans:2},
+  {q:'How many visit attempts should a Data Collector make before marking a household as non-contactable?',opts:['One attempt is enough','At least two to three attempts at different times of day','Five or more attempts on the same day','Unlimited attempts until the household is available'],ans:1},
+  {q:'Why is it important that a Data Collector presents themselves professionally in the field?',opts:['Professional appearance increases survey completion speed','Professional presentation builds trust with respondents, reflects positively on CERP, and improves interview outcomes','It is required by LWMC government regulations','It helps Data Collectors get better food allowances'],ans:1},
+  {q:'What should a Data Collector do if they realize they recorded an incorrect response after leaving a household?',opts:['Leave the error since the respondent is already gone','Correct it from memory without returning','Return to the household to verify the correct answer if possible, and inform the supervisor','Submit the incorrect data and note it in the remarks'],ans:2},
+  {q:'What is the primary goal of the CERP SWM research project?',opts:['To privatize waste collection in Lahore','To improve waste collection, recycling systems, and sanitation in Lahore through evidence-based research','To punish informal waste workers for illegal dumping','To reduce the number of LWMC employees'],ans:1},
+  {q:'If a Data Collector receives instructions that conflict with research ethics guidelines, they should:',opts:['Follow the instructions without question since they come from management','Follow the unethical instruction but note it in the remarks','Raise the concern with their supervisor immediately and not proceed with unethical data collection','Follow only the parts of the instruction that seem acceptable'],ans:2},
+  {q:'What does "data integrity" mean?',opts:['Data is stored in a secure digital system only','All collected data is accurate, complete, consistent, and has not been altered or fabricated','Data is submitted within 24 hours of collection','The survey was completed without any blank fields'],ans:1},
+  {q:'Which of these is a sign that a Data Collector is doing their job well?',opts:['Completing surveys very quickly with no questions asked','Consistently submitting complete, accurate, and consistently formatted forms with no unexplained blanks or errors','Having the highest number of refusals handled in the team','Never speaking to the supervisor during fieldwork'],ans:1},
+  {q:'What should a Data Collector do if they observe unhygienic or unsafe waste dumping during a field visit?',opts:['Document it as part of the observation and report it to the supervisor — do not intervene personally','Report it to the police immediately','Photograph it and post it on social media','Stop the fieldwork day and return to the office'],ans:0},
+  {q:'Why must a Data Collector never guess or fill in a response from memory after leaving a household?',opts:['Because supervisors always know when guesses are made','Because guessed data introduces inaccuracy and bias into the research, making findings unreliable','Because it is considered rude to the respondent','Because it reduces the daily survey count'],ans:1},
+  {q:'Why should CERP hire you as a Data Collector?',opts:['Because you need the money urgently','Because you live closest to the field area','Because you are honest, detail-oriented, follow guidelines, communicate respectfully, and are committed to accurate data collection','Because you already know all the survey answers'],ans:2}
+];
+
+/* ═══════════════════════════════════════════
+   MCQ DATA — FIELD ASSISTANT (50)
+═══════════════════════════════════════════ */
+const faMcqs = [
+  {q:'What is the primary role of a Field Assistant in a research project?',opts:['Independently collecting survey data from respondents','Supporting supervisors and enumerators through logistics, coordination, and administrative tasks','Writing the research analysis report','Managing the project\'s financial accounts'],ans:1},
+  {q:'Which organization is CERP collaborating with for the SWM project?',opts:['WASA','KMC','LWMC','LESCO'],ans:2},
+  {q:'What does SWM stand for in the CERP SWM Project?',opts:['Social Welfare Management','Survey Work Monitoring','Solid Waste Management','Sanitation and Water Maintenance'],ans:2},
+  {q:'A Field Assistant is responsible for arranging survey materials. Which of the following is NOT a survey material?',opts:['Survey forms','Charged tablets or mobile devices','Final research publication copies','Field notebooks and pens'],ans:2},
+  {q:'If an enumerator calls in sick on a field day, what should the Field Assistant do first?',opts:['Cover the enumerator\'s area personally without informing anyone','Inform the supervisor immediately and update the attendance record','Cancel fieldwork for the day','Assign the sick enumerator\'s work to yourself without supervisor approval'],ans:1},
+  {q:'What is the Field Assistant\'s role in managing team attendance?',opts:['Attendance is entirely the supervisor\'s responsibility','The Field Assistant maintains an attendance register, confirms each member\'s assignment, and reports absences to the supervisor','Field Assistants only track their own attendance','Attendance is managed automatically by the mobile app'],ans:1},
+  {q:'How should a Field Assistant prepare transportation for field teams?',opts:['Arrange transport on the morning of fieldwork without prior planning','Confirm field areas the day before, arrange vehicles, share pick-up times, and have a backup plan ready','Transport is the responsibility of each individual team member','Only arrange transport for the supervisor'],ans:1},
+  {q:'What does "administrative support" mean in a field research context?',opts:['Doing the supervisor\'s personal tasks','Handling non-survey tasks like attendance, equipment tracking, form distribution, logistics coordination, and daily logs','Writing the research methodology','Recruiting new enumerators'],ans:1},
+  {q:'Which of the following best describes a Field Assistant\'s contribution to data quality?',opts:['Field Assistants directly collect data so their impact on quality is direct','Field Assistants contribute indirectly by ensuring enumerators have correct materials, forms are not lost, and operations are organized','Field Assistants have no responsibility for data quality','Field Assistants review and approve all survey data before submission'],ans:1},
+  {q:'If a batch of completed survey forms goes missing, the Field Assistant should:',opts:['Replace the missing forms with blank ones and submit them','Inform the supervisor immediately, retrace where the forms were last seen, and document the loss fully','Ignore it if only a few forms are missing','Ask respondents to redo the survey via phone'],ans:1},
+  {q:'What does a Field Assistant do at the end of each field day?',opts:['Leave immediately after the last field visit','Collect completed forms, check labels, organize them by area, update the daily log, ensure devices are charging, and submit the day\'s report','Only count the number of surveys submitted','Send a single text message to the supervisor'],ans:1},
+  {q:'A Field Assistant notices that enumerators received the wrong survey forms for their area. What is the correct action?',opts:['Do nothing — enumerators can adapt to any form','Identify which enumerators have wrong forms, distribute correct ones as fast as possible, and report the error to the supervisor','Ask enumerators to skip the incorrect sections','Mark the wrong forms as correct in the daily log'],ans:1},
+  {q:'Which of these is a key skill for a Field Assistant?',opts:['Advanced data analysis','Organizational skills, record-keeping, and team coordination','Financial auditing','Survey question design'],ans:1},
+  {q:'What should a Field Assistant do if two team members request the same piece of equipment at the same time?',opts:['Give it to whoever asked first and ignore the second request','Check with the supervisor for priority, allocate to the urgent need, and arrange an alternative for the other person','Flip a coin to decide','Ask both team members to share the equipment simultaneously'],ans:1},
+  {q:'How does a Field Assistant support new enumerators joining the team?',opts:['New enumerators must figure things out independently','By ensuring they have all materials, explaining logistics, helping with transport, and being available for practical questions throughout the day','By conducting their surveys for them on the first day','By giving them extra work to learn faster'],ans:1},
+  {q:'What is the purpose of a daily field activity log maintained by the Field Assistant?',opts:['It is used only for salary calculations','It records areas covered, surveys submitted, attendance, equipment issues, and key events so supervisors and management have an accurate progress record','It replaces the need for supervisor reports','It is shared directly with respondents'],ans:1},
+  {q:'If a survey device has very low battery during fieldwork, what should the Field Assistant do?',opts:['Tell the enumerator to finish quickly before it dies','Provide a portable charger or spare device if available and inform the supervisor; add battery checks to the morning routine going forward','Collect the device and return to the office to charge it, halting fieldwork','Ask the respondent to provide a charger'],ans:1},
+  {q:'What does "flexible and cooperative attitude" mean for a Field Assistant?',opts:['Agreeing with everything the supervisor says without question','Adjusting quickly and without frustration to unexpected changes while maintaining open communication with the team','Being flexible about which tasks you choose to do','Cooperating only when specifically asked'],ans:1},
+  {q:'If the supervisor is unavailable and a team member comes with an urgent logistics problem, the Field Assistant should:',opts:['Tell the team member to wait until the supervisor returns','Resolve logistics-level issues within their authority and contact the supervisor immediately for anything requiring their decision-making','Ignore the problem until the supervisor is available','Make a major decision independently without any consultation'],ans:1},
+  {q:'What is the Field Assistant\'s responsibility regarding equipment maintenance?',opts:['Equipment maintenance is only the supervisor\'s job','Field Assistants check device battery and functionality at the start and end of each day, keep forms organized, and report any technical issues immediately','Field Assistants purchase new equipment when something breaks','Equipment is maintained only by the research organization\'s IT team'],ans:1},
+  {q:'How should a Field Assistant communicate changes in the field plan to the team?',opts:['Post the changes in a group chat and assume everyone read it','Communicate changes clearly to all affected team members directly, confirm their understanding, and update all relevant records','Only tell the senior enumerator and let them pass the information along','Wait until the end of the day to communicate changes'],ans:1},
+  {q:'Why is it important for a Field Assistant to confirm logistics one day in advance?',opts:['It is not important — same-day arrangements work fine','Advance confirmation prevents morning delays, ensures all materials are ready, and gives time to arrange alternatives if something is unavailable','It is required by LWMC regulations only','To allow the supervisor to take the day off'],ans:1},
+  {q:'A Field Assistant observes an enumerator skipping questions during an interview. What should they do?',opts:['Confront the enumerator publicly in front of respondents','Note the specific observation accurately and report it to the Field Supervisor — data quality issues are the supervisor\'s authority to address','Ignore it since data quality is not the Field Assistant\'s responsibility','Fill in the skipped questions themselves based on assumptions'],ans:1},
+  {q:'How does a Field Assistant help when field conditions are difficult, such as extreme heat?',opts:['Cancel fieldwork and reschedule independently','Adjust logistics by ensuring rest points and water are available, identify easier routes, communicate challenges to the supervisor, and help reschedule affected areas if needed','Ask team members to work faster to finish before conditions worsen','Field Assistants have no role in managing field conditions'],ans:1},
+  {q:'Which of the following is NOT an administrative support task for a Field Assistant?',opts:['Preparing attendance sheets','Maintaining equipment inventory logs','Analyzing and interpreting survey data for the research report','Organizing completed survey forms by area'],ans:2},
+  {q:'What should a Field Assistant do if they realize a team arrived at the field without their survey forms?',opts:['Tell them to return home for the day','Arrange immediate delivery of the forms and explore digital backup options; take steps to prevent this from happening again','Ask enumerators to conduct interviews from memory','Report the team members to management for dismissal'],ans:1},
+  {q:'What role does a Field Assistant play in coordinating between the supervisor and enumerators?',opts:['The Field Assistant bypasses the supervisor and communicates directly with management','They transmit instructions from the supervisor to the team clearly and report any issues or changes back to the supervisor accurately','Field Assistants should not get involved in team communication','The Field Assistant only coordinates transport, not people'],ans:1},
+  {q:'How does a Field Assistant prioritize tasks when multiple urgent issues arise simultaneously?',opts:['Address the easiest task first to build momentum','Assess which issues directly impact fieldwork operations, handle those first, and communicate the prioritization clearly to the supervisor','Attempt to solve all tasks at once regardless of quality','Ask a team member to handle all urgent tasks instead'],ans:1},
+  {q:'What is the importance of record-keeping for a Field Assistant?',opts:['Records are only needed for the final project report','Accurate records allow supervisors to track progress, audit quality, resolve disputes, and make informed decisions about fieldwork operations','Records are kept only to satisfy government requirements','Record-keeping is optional if the supervisor has a good memory'],ans:1},
+  {q:'If a team member is consistently not following the daily schedule, the Field Assistant should:',opts:['Dismiss them from the field team personally','Politely remind them of their responsibilities; if behaviour continues, report it factually to the supervisor','Ignore it since schedule management is only the supervisor\'s job','Adjust the entire team\'s schedule to accommodate that person'],ans:1},
+  {q:'What does coordinating transportation mean for a Field Assistant?',opts:['Owning and driving a vehicle for the team','Arranging vehicles or transport routes, confirming timings, and having backup plans so the team reaches their areas on time every day','Paying for all field travel from personal funds','Booking taxis for the supervisor only'],ans:1},
+  {q:'What is a Field Assistant\'s responsibility if they notice two form sets were mislabelled before submission?',opts:['Submit them as-is and hope the supervisor does not notice','Immediately correct the labels if the forms are accessible, inform the supervisor with full details, document the error, and review the labelling process going forward','Ask the enumerators who submitted them to fix the labels','Discard the mislabelled forms and collect new ones'],ans:1},
+  {q:'How should a Field Assistant handle a situation where the field area assigned to a team is too large to cover in one day?',opts:['Tell the team to work faster without informing anyone','Document the concern and bring it to the supervisor immediately with specific area details so they can decide on adjustments','Reduce the survey sample size independently','Ask enumerators to skip difficult households to finish on time'],ans:1},
+  {q:'What is the Field Assistant\'s role when monitoring field operations in the supervisor\'s absence?',opts:['Make major operational decisions independently','Observe and note field conditions, check team positions, and report observations accurately to the supervisor — without overstepping their authority level','Conduct interviews themselves to fill gaps in data','Tell enumerators to stop working until the supervisor returns'],ans:1},
+  {q:'A Field Assistant\'s attitude towards unexpected changes in the field plan should be:',opts:['Frustrated and resistant, since changes mean more work','Calm and adaptive — quickly adjust logistics, communicate changes clearly, and update all records without disrupting team morale','Passive — wait for the supervisor to handle all changes personally','Dismissive — minor changes do not need to be documented'],ans:1},
+  {q:'Why is the Field Assistant role described as the "logistical backbone" of the field team?',opts:['Because they conduct the most surveys per day','Because without proper materials, transport, documentation, and administrative support, even the best enumerators cannot work effectively','Because they have the highest salary in the team','Because they design the survey questionnaire'],ans:1},
+  {q:'How does a Field Assistant support data quality without directly collecting data?',opts:['By reviewing and editing enumerators\' responses','By ensuring correct materials are distributed, forms are not lost, submission is tracked, and any observed issues are reported to the supervisor promptly','By recollecting data from households that were already visited','Data quality is not within a Field Assistant\'s scope at all'],ans:1},
+  {q:'What should a Field Assistant do if a vehicle arranged for the field team breaks down on the way to the survey area?',opts:['Cancel the field day and report a full day of fieldwork anyway','Contact the supervisor immediately, arrange alternative transport as quickly as possible, and keep the team informed','Tell team members to find their own way and meet at the field location','Wait for the vehicle to be repaired without informing anyone'],ans:1},
+  {q:'What does "building a good working relationship with the team" mean for a Field Assistant?',opts:['Being everyone\'s friend and avoiding conflict at all costs','Being respectful, reliable, approachable, following through on commitments, and maintaining a positive professional attitude that builds trust over time','Sharing personal opinions about the project with all team members','Being strict and formal to maintain authority'],ans:1},
+  {q:'Which document should a Field Assistant update every morning before fieldwork begins?',opts:['The final research report','The attendance sheet, equipment checklist, and daily assignment list','The survey questionnaire','The government application form'],ans:1},
+  {q:'What is the correct response if a Field Assistant discovers there are not enough printed survey forms for the day?',opts:['Ask enumerators to share forms by collecting data on fewer respondents each','Immediately count available forms, inform the supervisor, and explore solutions such as printing more or using digital forms','Proceed with fieldwork and hope supervisors do not notice','Ask respondents to answer questions verbally without any recording'],ans:1},
+  {q:'How should a Field Assistant respond to a team member who seems stressed or overwhelmed during fieldwork?',opts:['Ignore it — personal stress management is the individual\'s responsibility','Offer a practical solution such as helping redistribute their workload, inform the supervisor if the issue is affecting performance, and be supportive','Tell them to take the rest of the day off without supervisor approval','Report them to management for poor performance'],ans:1},
+  {q:'What is a Field Assistant\'s role in ensuring female team members\' safety during fieldwork?',opts:['Safety is entirely the supervisor\'s responsibility','Support the supervisor in ensuring female team members are paired appropriately, have defined working hours, have emergency contacts, and are not sent to locations alone','Ask female team members to manage their own safety','Only provide safety support if specifically instructed by the project manager'],ans:1},
+  {q:'If a Field Assistant is asked to monitor a field area and observes a respondent being pressured by an enumerator, what should they do?',opts:['Intervene and take over the interview themselves','Note the exact observation and report it immediately to the Field Supervisor for appropriate action','Ignore it since the interview will likely finish soon','Speak to the respondent privately after the enumerator leaves'],ans:1},
+  {q:'What makes a Field Assistant different from a Data Collector?',opts:['There is no difference — both roles are the same','A Field Assistant focuses on logistics, coordination, and administrative support; a Data Collector focuses on directly gathering data through interviews and surveys with respondents','A Field Assistant collects data while a Data Collector organizes it in the office','A Data Collector supervises the team while a Field Assistant conducts interviews'],ans:1},
+  {q:'What should a Field Assistant do at the start of each field day?',opts:['Go directly to the field without any preparation','Confirm team attendance, distribute materials and assignments, check equipment, confirm transport, and brief the team on any updates or changes to the plan','Wait for the supervisor to initiate all preparation tasks','Hand out forms and immediately leave for their own assignment'],ans:1},
+  {q:'How does a Field Assistant help the supervisor prepare daily progress reports?',opts:['By writing the entire report independently','By providing accurate attendance records, form submission counts, equipment status, and field observations so the supervisor has all the information needed to compile the report','By submitting reports directly to management without supervisor review','Daily reports are not a Field Assistant\'s concern'],ans:1},
+  {q:'Why is a cooperative attitude especially important for a Field Assistant compared to other field roles?',opts:['Because Field Assistants work alone without supervision','Because a Field Assistant interacts with the entire team — supervisors, enumerators, data collectors, and sometimes community members — so cooperation is essential for smooth daily operations','Cooperative attitude is equally important for all roles','It is important only when working directly with respondents'],ans:1},
+  {q:'What does a Field Assistant do when field targets are not being met due to external challenges?',opts:['Independently reduce the survey targets for the day','Assess the cause, communicate it to the supervisor with specific details, suggest logistical solutions within their scope, and document the challenge and response in the daily log','Tell enumerators to work overtime without supervisor approval','Submit whatever data was collected and report 100% completion'],ans:1},
+  {q:'Why should CERP hire you as a Field Assistant?',opts:['Because you need field experience for your personal career development only','Because you are organized, dependable, cooperative, and committed to supporting the field team\'s success so that accurate data is collected effectively throughout the project','Because you live closest to the field area','Because you already know all the survey answers'],ans:1}
+];
+
+/* ═══════════════════════════════════════════
+   MCQ LOGIC — 4 ROLES
 ═══════════════════════════════════════════ */
 let mcqRole = 'enum';
-let mcqState = {}; // id -> { chosen, correct }
+let mcqState = {};
+
+function getMcqQs(r) {
+  if (r==='enum') return enumMcqs;
+  if (r==='sup')  return supMcqs;
+  if (r==='dc')   return dcMcqs;
+  if (r==='fa')   return faMcqs;
+  return enumMcqs;
+}
 
 function switchMcqRole(r, el) {
   mcqRole = r;
@@ -597,8 +1175,8 @@ function resetMcq() {
 
 function chooseMcqOption(qIdx, optIdx) {
   const id = mcqRole + '-' + qIdx;
-  if (mcqState[id]) return; // already answered
-  const qs = mcqRole === 'enum' ? enumMcqs : supMcqs;
+  if (mcqState[id]) return;
+  const qs = getMcqQs(mcqRole);
   const correct = qs[qIdx].ans === optIdx;
   mcqState[id] = { chosen: optIdx, correct };
   updateMcqCard(qIdx);
@@ -609,37 +1187,30 @@ function updateMcqCard(qIdx) {
   const id = mcqRole + '-' + qIdx;
   const state = mcqState[id];
   if (!state) return;
-  const qs = mcqRole === 'enum' ? enumMcqs : supMcqs;
+  const qs = getMcqQs(mcqRole);
   const q = qs[qIdx];
-  const letters = ['A','B','C','D'];
   q.opts.forEach((opt, oi) => {
     const el = document.getElementById('opt-' + id + '-' + oi);
     if (!el) return;
     el.classList.add('locked');
-    if (oi === q.ans) {
-      el.classList.add('correct');
-    } else if (oi === state.chosen && !state.correct) {
-      el.classList.add('wrong');
-    }
+    if (oi === q.ans) el.classList.add('correct');
+    else if (oi === state.chosen && !state.correct) el.classList.add('wrong');
   });
   const card = document.getElementById('mcq-card-' + id);
   if (card) {
     card.classList.add('answered');
     let tag = card.querySelector('.mcq-result-tag');
-    if (!tag) {
-      tag = document.createElement('div');
-      card.appendChild(tag);
-    }
+    if (!tag) { tag = document.createElement('div'); card.appendChild(tag); }
     tag.className = 'mcq-result-tag ' + (state.correct ? 'ok' : 'bad');
     tag.textContent = state.correct ? '✓ Correct!' : '✗ Wrong — see correct answer highlighted in green';
   }
 }
 
 function updateMcqStats() {
-  const qs = mcqRole === 'enum' ? enumMcqs : supMcqs;
+  const qs = getMcqQs(mcqRole);
   const total = qs.length;
-  const answered = Object.keys(mcqState).filter(k => k.startsWith(mcqRole)).length;
-  const correct = Object.values(mcqState).filter(s => s.correct).length;
+  const answered = Object.keys(mcqState).filter(k => k.startsWith(mcqRole+'-')).length;
+  const correct = Object.keys(mcqState).filter(k => k.startsWith(mcqRole+'-') && mcqState[k].correct).length;
   const wrong = answered - correct;
   const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
   document.getElementById('mst-total').textContent = total;
@@ -650,7 +1221,7 @@ function updateMcqStats() {
 }
 
 function renderMcq() {
-  const qs = mcqRole === 'enum' ? enumMcqs : supMcqs;
+  const qs = getMcqQs(mcqRole);
   const letters = ['A','B','C','D'];
   const list = document.getElementById('mcq-list');
   list.innerHTML = qs.map((q, qi) => {
